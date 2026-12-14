@@ -3,6 +3,7 @@
 import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {resolve,join} from "node:path";
 import {createHash} from "node:crypto";
+import {chromium} from "playwright-core";
 import {createRequire} from "node:module";
 import {execFile} from "node:child_process";
 import {promisify} from "node:util";
@@ -11,10 +12,10 @@ import {homedir} from "node:os";
 const exec=promisify(execFile);
 function execPrompt(bin,args,prompt,opts){return new Promise((resolve,reject)=>{const child=execFile(bin,args,opts,(error,stdout,stderr)=>{if(error){error.stdout=stdout;error.stderr=stderr;reject(error)}else resolve({stdout,stderr})});child.stdin.on("error",()=>{});child.stdin.end(prompt);});}
 const out=resolve(process.argv[2]||"");
-if(!process.argv[2]||!process.env.VCCF_PLAYWRIGHT_PATH)throw Error("Specify new output directory and VCCF_PLAYWRIGHT_PATH (pinned playwright-core package)");
+if(!process.argv[2])throw Error("Specify new output directory; install research lockfile dependencies independently");
 await mkdir(out,{recursive:false,mode:0o700});
-const req=createRequire(import.meta.url),{chromium}=req(process.env.VCCF_PLAYWRIGHT_PATH);
-const pwVersion=req(join(process.env.VCCF_PLAYWRIGHT_PATH,"package.json")).version;
+const req=createRequire(import.meta.url);
+const pwVersion=req("playwright-core/package.json").version;
 const plan=JSON.parse(await readFile(new URL("../plan.json",import.meta.url),"utf8"));
 const item=plan.briefs.find(x=>x.id==="P0-S1");
 const models=["sonnet","haiku"],base="http://127.0.0.1:4182",files=[],rows=[];

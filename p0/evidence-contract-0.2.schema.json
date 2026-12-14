@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VCCF model run evidence envelope (proposed 0.2)",
+  "type": "object",
+  "required": [
+    "schema",
+    "runId",
+    "source",
+    "status",
+    "sut",
+    "provenance",
+    "budget",
+    "observations",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vccf.evidence/0.2"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "source": {
+      "enum": [
+        "fixture",
+        "model"
+      ]
+    },
+    "status": {
+      "enum": [
+        "RECORDED",
+        "BLOCKED",
+        "ERROR",
+        "NOT_RUN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "sut": {
+      "type": "object",
+      "required": [
+        "commit",
+        "environment"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "channel",
+        "requestedModel",
+        "actualModel",
+        "systemSha256",
+        "promptSha256",
+        "allowedTools",
+        "actualTools",
+        "deviations"
+      ],
+      "properties": {
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requestedModel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actualModel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "systemSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "promptSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "allowedTools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "actualTools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deviations": {
+          "type": "array"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "usage",
+        "estimatedCostUsd",
+        "actualBilledCostUsd",
+        "toolCalls",
+        "wallMs"
+      ],
+      "properties": {
+        "usage": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "estimatedCostUsd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "actualBilledCostUsd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "toolCalls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "wallMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "observations": {
+      "type": "object"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "model"
+          },
+          "status": {
+            "const": "RECORDED"
+          }
+        },
+        "required": [
+          "source",
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "requestedModel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "actualModel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "systemSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "promptSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "budget": {
+            "properties": {
+              "usage": {
+                "type": "object"
+              },
+              "toolCalls": {
+                "type": "integer"
+              },
+              "wallMs": {
+                "type": "number"
+              }
+            }
+          },
+          "files": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
