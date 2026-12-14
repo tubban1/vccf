@@ -1,0 +1,13 @@
+{
+  "name": "vccf-research",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test p0/tools/*.test.mjs",
+    "calibrate": "node p0/tools/calibrate_render_oracles.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}
