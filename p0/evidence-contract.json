@@ -1,0 +1,25 @@
+{
+  "schema": "vccf.evidence/0.1",
+  "description": "Minimal portable evidence index. Each artifact is a local relative filename plus sha256 and bytes. A fixture run is never model evidence.",
+  "required": [
+    "schema",
+    "runId",
+    "source",
+    "status",
+    "sut",
+    "budget",
+    "observations",
+    "files"
+  ],
+  "statuses": [
+    "RECORDED",
+    "BLOCKED",
+    "ERROR"
+  ],
+  "sources": [
+    "fixture",
+    "model"
+  ],
+  "unknownPolicy": "Unknown costs, tokens, model identity and observations are null, never zero or inferred. RECORDED means evidence capture succeeded, not a capability PASS.",
+  "privacy": "Synthetic/public authorized briefs only; local output; no user conversations, credentials, private asset URLs or holdout material in public repository."
+}

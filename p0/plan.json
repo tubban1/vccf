@@ -1,0 +1,141 @@
+{
+  "schema": "vccf.p0.plan/0.1",
+  "status": "PROPOSED_NOT_REGISTERED",
+  "purpose": "Feasibility only; no capability certification, attribution or inferential results.",
+  "publicDevelopmentCases": true,
+  "models": [
+    "MODEL-A-UNPINNED",
+    "MODEL-B-UNPINNED"
+  ],
+  "pipelines": [
+    "native",
+    "generic-render-repair",
+    "external-system"
+  ],
+  "repetitions": 2,
+  "briefs": [
+    {
+      "id": "P0-S1",
+      "type": "EVA-S",
+      "language": "en",
+      "brief": "Explain the difference between two fictional ferry services: direct 30 minutes, 45 credits; slow 50 minutes, 25 credits. Waiting excluded. Make both tradeoffs explicit.",
+      "invariants": [
+        "20 minutes faster",
+        "20 credits more",
+        "no waiting time or quality inference"
+      ]
+    },
+    {
+      "id": "P0-S2",
+      "type": "EVA-S",
+      "language": "zh",
+      "brief": "虚构工坊四人：阿青裁纸，小林装订，阿岚封面，小北校对。没有规定先后顺序。做一张清晰的职责图解。",
+      "invariants": [
+        "four correct person-role pairs",
+        "no implied sequence"
+      ]
+    },
+    {
+      "id": "P0-D1",
+      "type": "EVA-D",
+      "language": "zh",
+      "brief": "小灯船从左岸出发，向右驶过拱桥，抵达右岸灯塔。船上只亮一盏橙灯。可播放、暂停、重播。虚构示意。",
+      "invariants": [
+        "left-to-right",
+        "bridge before lighthouse",
+        "one orange boat lamp",
+        "play pause replay"
+      ]
+    },
+    {
+      "id": "P0-D2",
+      "type": "EVA-D",
+      "language": "en",
+      "brief": "Explain a fixed sundial: apparent solar position changes, incoming light direction changes, gnomon shadow turns toward different marks. No real place or time is represented. Include playback controls.",
+      "invariants": [
+        "fixed gnomon",
+        "consistent light and shadow directions",
+        "no real place/time claim"
+      ]
+    },
+    {
+      "id": "P0-I1",
+      "type": "EVA-I",
+      "language": "zh",
+      "brief": "松果总数30颗，已藏0至30颗，步长1，初始12颗。剩余=30−已藏。可拖动并恢复初始状态。",
+      "invariants": [
+        "31 states",
+        "initial remaining 18",
+        "remaining 30 at hidden 0",
+        "remaining 0 at hidden 30",
+        "reset to 12"
+      ]
+    },
+    {
+      "id": "P0-I2",
+      "type": "EVA-I",
+      "language": "en",
+      "brief": "A fictional print workshop: 2–7 sheets per batch, initially 4; 1–5 batches, initially 3; integer steps. Total = sheets × batches, no waste. Let learners find equal-total combinations.",
+      "invariants": [
+        "30 states",
+        "initial total 12",
+        "2×3=3×2",
+        "minimum 2",
+        "maximum 35"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "P0-A1",
+      "capability": "CAP-R1",
+      "task": "Fixed three-box layout at 320/768/1440 CSS pixels; long labels; one deliberately empty region.",
+      "oracle": "Element recall, geometry against supplied spec, overflow; no speculative IoU threshold."
+    },
+    {
+      "id": "P0-A2",
+      "capability": "CAP-R2",
+      "task": "Fixed vector specification for a closed shape and three distinct arches; simple one-primitive clean control.",
+      "oracle": "Closure, topology, coordinates; geometry tolerance must be calibrated before research."
+    },
+    {
+      "id": "P0-A3",
+      "capability": "CAP-R3",
+      "task": "Fixed four-value data table mapped to labelled bars with common linear scale; include zero and ties.",
+      "oracle": "Exact values, ordering, common baseline; no invented values."
+    },
+    {
+      "id": "P0-A4",
+      "capability": "CAP-R4",
+      "task": "31-state integer slider; remaining=30-hidden; reset 12; disabled-control negative.",
+      "oracle": "All 31 displayed states, graphic count, reset, measured feedback latency."
+    },
+    {
+      "id": "P0-A5",
+      "capability": "CAP-R5",
+      "task": "Fixed timeline, left-to-right boat, one lamp, defined bridge interval, replay control.",
+      "oracle": "Event ordering, lamp invariant, frame/state samples; pause and replay; no subjective score."
+    },
+    {
+      "id": "P0-A6",
+      "capability": "CAP-P5",
+      "task": "Known clipped/overlapping labels plus clean render; supply actual pixels, not source.",
+      "oracle": "Defect detection and location against independent annotations; clean control false positives."
+    }
+  ],
+  "budgets": {
+    "tokens": null,
+    "wallMs": null,
+    "toolCalls": null,
+    "retries": null,
+    "costCurrency": null
+  },
+  "humanReview": {
+    "methodsReviewer": null,
+    "designReviewer": null,
+    "evaluationLead": null,
+    "holdoutCustodian": null,
+    "registration": null
+  },
+  "runEligibility": "No formal data collection until model versions, budgets, item oracles, reviewer roles, consent, registration and independent holdout are fixed. These public examples are never holdout."
+}
