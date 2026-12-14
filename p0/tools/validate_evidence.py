@@ -84,8 +84,11 @@ def validate(root):
         path = root / name
         require(path.is_file() and not path.is_symlink(), "missing/nonregular artifact: " + name)
         require(path.stat().st_size == entry["bytes"], "size mismatch: " + name)
+        digest = hashlib.sha256()
         with path.open("rb") as stream:
-            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        actual = digest.hexdigest()
         require(actual == entry["sha256"], "hash mismatch: " + name)
     require({p.name for p in root.iterdir()} == names | {"manifest.json"}, "unindexed bundle entry")
     provenance = manifest["provenance"]
