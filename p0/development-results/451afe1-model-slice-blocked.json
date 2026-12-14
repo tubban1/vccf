@@ -1,0 +1,63 @@
+{
+  "scope": "public exploratory model slice; no generated artifacts; no capability or attribution conclusion",
+  "status": "BLOCKED",
+  "attempts": [
+    {
+      "id": "sonnet-native",
+      "modelAlias": "sonnet",
+      "pipeline": "native",
+      "status": "BLOCKED",
+      "cause": "Failed to authenticate: OAuth session expired and could not be refreshed",
+      "modelIds": [],
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": "sonnet-repair",
+      "modelAlias": "sonnet",
+      "pipeline": "generic-render-repair",
+      "status": "BLOCKED",
+      "cause": "Native initial artifact unavailable",
+      "modelIds": null,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "sonnet-external",
+      "modelAlias": "sonnet",
+      "pipeline": "external-system",
+      "status": "BLOCKED",
+      "cause": "Failed to authenticate: OAuth session expired and could not be refreshed",
+      "modelIds": [],
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": "haiku-native",
+      "modelAlias": "haiku",
+      "pipeline": "native",
+      "status": "BLOCKED",
+      "cause": "Failed to authenticate: OAuth session expired and could not be refreshed",
+      "modelIds": [],
+      "estimatedCostUsd": 0
+    },
+    {
+      "id": "haiku-repair",
+      "modelAlias": "haiku",
+      "pipeline": "generic-render-repair",
+      "status": "BLOCKED",
+      "cause": "Native initial artifact unavailable",
+      "modelIds": null,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "haiku-external",
+      "modelAlias": "haiku",
+      "pipeline": "external-system",
+      "status": "BLOCKED",
+      "cause": "Failed to authenticate: OAuth session expired and could not be refreshed",
+      "modelIds": [],
+      "estimatedCostUsd": 0
+    }
+  ],
+  "formalStudy": "NOT_RUN",
+  "plannedFullP0": 72,
+  "modelArtifacts": 0
+}

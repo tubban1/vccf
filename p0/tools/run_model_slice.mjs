@@ -43,7 +43,7 @@ async function generate(id,model,prompt,image){
  const readConfirmed=!!image&&events.some(e=>e.type==="user"&&(e.message?.content??[]).some(x=>x.type==="tool_result"&&readIds.has(x.tool_use_id)&&!x.is_error));
  const meta={modelAlias:model,modelIds,exitCode,wallMs:Math.round(performance.now()-started),modelUsage,usage:result?.usage??null,estimatedCostUsd:result?.total_cost_usd??null,readConfirmed,imageExpected:!!image,resultSubtype:result?.subtype??null};
  await save(id+"-metadata.json",meta);
- if(exitCode||!result||result.is_error||typeof result.result!=="string"||!result.result.trim())return {status:"BLOCKED",meta,reason:result?.subtype??stderr.slice(0,240)};
+ if(exitCode||!result||result.is_error||typeof result.result!=="string"||!result.result.trim())return {status:"BLOCKED",meta,reason:(result?.is_error&&typeof result.result==="string"?result.result.slice(0,240):null)??(stderr.slice(0,240)||result?.subtype||"missing result")};
  if(image&&!readConfirmed)return {status:"BLOCKED",meta,reason:"No confirmed successful Read of exact screenshot"};
  return {status:"GENERATED",text:clean(result.result),meta};
 }
