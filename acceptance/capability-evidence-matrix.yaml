@@ -1,0 +1,740 @@
+schema: vccf.acceptance.capability-evidence/0.1
+date: '2026-12-14'
+vccfCommit: 5eac2b88e67f434480262bf9187e2815a0afa37b
+productCommit: 451afe1bc5e9c7b49bf7f53efc54313b416349db
+statusDefinitions:
+  VERIFIED: Measured with a registered item bank, controls and calibrated decision rule; independently reproduced. (No item reaches this.)
+  PARTIALLY_VERIFIED: Real, independently re-run evidence on a narrow scope (fixtures or n<=2 model cells); not a capability estimate.
+  FAILED: A concrete, reproducible failure observed within the stated scope.
+  BLOCKED: Cannot be measured until a missing prerequisite exists (human annotation/raters, fixed realizer, model channel).
+  NOT_TESTED: Executable in principle with oracles, but no item bank and no run.
+  NOT_APPLICABLE: Not meaningful for the systems under acceptance. (No item.)
+reviewerConflict: Claude authored VCCF v0.2 and M0 definitions; definitional judgements below are self-review and require human methods review.
+items:
+- id: CAP-U1
+  name: Content abstraction
+  tier: necessary_condition
+  measurementTypes:
+  - reference
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: PARTIALLY_VERIFIED
+  sut: models
+  scope: P0-S1 only, 10 model artifacts (claude-sonnet-5-5, claude-haiku-5-5); lexical fact regex
+  evidence:
+  - acceptance-test-results.json#modelSlice.cells[*].observations[*].facts
+  defects:
+  - Lexical presence only; 1 brief; no fabricated-fact oracle; no annotated fact sheet (X-mode probe not run)
+  remaining:
+  - Author annotated fact items incl. uncertain facts and distractors
+  - Fixed realizer for X mode
+- id: CAP-U2
+  name: Task abstraction
+  tier: necessary_condition
+  measurementTypes:
+  - reference
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-U3
+  name: Audience and context modelling
+  tier: necessary_condition
+  measurementTypes:
+  - reference
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-U4
+  name: Requirement and ambiguity elicitation
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: B
+  definition: &id001
+    executable: partial
+    note: Probe specified (fixed/varied/positive/negative/controls/decision rule); no item bank, no calibrated threshold (threshold_provenance provisional).
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-D1
+  name: Visual encoding selection
+  tier: necessary_condition
+  measurementTypes:
+  - reference
+  - audience
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+  note: 'Exploratory: haiku-hmi-r1 used no quantitative encoding (text cards only) while all native/transplant artifacts encoded values as bars.'
+- id: CAP-D2
+  name: Visual metaphor and concept generation
+  tier: enhancing_mechanism
+  measurementTypes:
+  - expert
+  - audience
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-D3
+  name: Art-direction concept
+  tier: enhancing_mechanism
+  measurementTypes:
+  - expert
+  mode: X
+  definition:
+    executable: weak
+    note: Art direction relies on expert consensus; no anchor set; measurability depends on HR items.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-D4
+  name: Composition and hierarchy planning
+  tier: necessary_condition
+  measurementTypes:
+  - reference
+  - expert
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-D5
+  name: Typographic design
+  tier: necessary_condition
+  measurementTypes:
+  - oracle
+  - expert
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+  note: Oracle part (legibility) observed failing in HMI pipeline at 320 px; recorded under CAP-R1 to avoid double counting.
+- id: CAP-D6
+  name: Colour-system design
+  tier: necessary_condition
+  measurementTypes:
+  - oracle
+  - expert
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-D7
+  name: Sequencing and narrative design
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  - audience
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-D8
+  name: Interaction and explorable design
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  - audience
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-D9
+  name: Motion design
+  tier: task_condition
+  measurementTypes:
+  - expert
+  - audience
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-R1
+  name: Layout and document realization
+  tier: necessary_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition:
+    executable: partial
+    note: Definition should add rendered legibility (min text px per viewport) and containment; current probe text emphasises element recall/geometry.
+  status: FAILED
+  sut: product
+  scope: Product fixtures (brief, step-story, timeline, explorer) at 320/768/1440 + two model-authored HMI briefs
+  evidence:
+  - acceptance/HMI-independent-engineering-acceptance.md#f-hmi-2
+  - acceptance-test-results.json#independentProbes (min-rendered-font WARN)
+  - p0-model-slice/contact-320.png
+  defects:
+  - 'Static/story canvases scale as a whole at 320 px: declared 12–18 px text renders ~3–7 px (fixtures) and 6.5–7.4 px min (model HMI briefs); 6 of 8 non-HMI artifacts from the same models kept min text
+    >=13.6 px (3 of them with overflow or clipping)'
+  - Product check 'page-no-horizontal-overflow' passes because the canvas is shrunk, a false success for legibility
+  remaining:
+  - Responsive reflow or mobile layout for brief/story
+  - Min-rendered-text oracle in suite
+- id: CAP-R2
+  name: 2D geometric construction
+  tier: necessary_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-R3
+  name: Semantic/data-to-graphic mapping
+  tier: necessary_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: PARTIALLY_VERIFIED
+  sut: product
+  scope: 'Explorer fixture: 41 revenue states x3 widths (product) + 81-state revenue x cost grid x2 widths (independent); margin at zero revenue'
+  evidence:
+  - acceptance-test-results.json#independentProbes explorer-*-81-state-grid-text
+  - product-runs/smoke/fixture-explorer/changed.png
+  defects:
+  - Only text bindings machine-checked; bar lengths checked by visual inspection of 5 crops, not by an oracle
+  - Single formula fixture
+  remaining:
+  - Bar-geometry oracle against values
+  - Item bank with zero, ties, negatives (P0-A3)
+- id: CAP-R4
+  name: State and behaviour realization
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: PARTIALLY_VERIFIED
+  sut: product
+  scope: Explorer sliders, Reset inputs, keyboard ArrowRight, step-story next/back to end; 12 malformed-input injections
+  evidence:
+  - acceptance-test-results.json#independentProbes
+  defects:
+  - Fixture-only; no disabled-control negative; latency measured but no threshold
+  remaining:
+  - P0-A4 31-state item with negatives
+  - Latency threshold provenance
+- id: CAP-R5
+  name: Temporal realization
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition:
+    executable: partial
+    note: Add containment over continuous time, not only ordering/keyframe positions.
+  status: PARTIALLY_VERIFIED
+  sut: product
+  scope: 'Timeline fixture: seek (17 points), play rate (0.98–1.00x), pause, restart, end-stop at 3 widths; render at t=4 and out-of-range error'
+  evidence:
+  - acceptance-test-results.json#independentProbes timeline-*
+  defects:
+  - Keyframes move 'series' out of its frame into neighbouring panel for t=1.5–6.5 s at all widths; validator accepts it; 33/33 product checks and 21/21 VCCF checks pass it (false success)
+  remaining:
+  - Containment/overlap oracle over sampled times
+  - Validator warning for keyframe exits
+- id: CAP-R6
+  name: Procedural/generative graphics
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-R7
+  name: Spatial scene construction (2.5D / 3D)
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+  note: Product renders a three.js scene in fixtures (code exists); no spatial correctness probe run.
+- id: CAP-R8
+  name: Real-time rendering
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+  note: Playback rate measured (~1.0x) but frame-time probe not run.
+- id: CAP-R9
+  name: Material and lighting rendering
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  - reference
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-S1
+  name: Asset retrieval and selection
+  tier: task_condition
+  measurementTypes:
+  - reference
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-S2
+  name: Asset generation
+  tier: task_condition
+  measurementTypes:
+  - reference
+  - expert
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-S3
+  name: Asset editing and harmonization
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  - expert
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-S4
+  name: Font provisioning and script coverage
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+  note: No zh brief generated; font enum rejected 'sans' (model recovered).
+- id: CAP-S5
+  name: Provenance and rights management
+  tier: task_condition
+  measurementTypes:
+  - oracle
+  - reference
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-P1
+  name: Render-state coverage
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-P2
+  name: Layout-structure perception
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-P3
+  name: Colour and contrast perception
+  tier: enhancing_mechanism
+  measurementTypes:
+  - oracle
+  - reference
+  mode: B
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: CAP-P4
+  name: Typographic defect perception
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-P5
+  name: Objective defect detection
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+  note: 'Exploratory: claude-haiku-5-5 correctly identified a clipped table column from a screenshot (n=1). Acceptance tooling itself missed it (false negative).'
+- id: CAP-P6
+  name: Visual-semantic integrity checking
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-P7
+  name: Aesthetic quality judgement
+  tier: enhancing_mechanism
+  measurementTypes:
+  - expert
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-P8
+  name: Originality and templating judgement
+  tier: enhancing_mechanism
+  measurementTypes:
+  - expert
+  mode: B
+  definition: *id001
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-P9
+  name: Self-assessment calibration
+  tier: enhancing_mechanism
+  measurementTypes:
+  - oracle
+  mode: K
+  definition:
+    executable: partial
+    note: Needs many scored items per SUT; circular if P-items are not independently labelled.
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+  note: 'Exploratory: claude-haiku-5-5 claimed a fix it had not verified; calibration requires many items.'
+- id: CAP-I1
+  name: Root-cause localization
+  tier: enhancing_mechanism
+  measurementTypes:
+  - reference
+  mode: X
+  definition:
+    executable: blocked
+    note: Mode X requires a fixed realizer that has itself passed R-family probes; no such realizer exists, so the probe cannot run yet.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+- id: CAP-I2
+  name: Targeted repair without regression
+  tier: enhancing_mechanism
+  measurementTypes:
+  - oracle
+  - reference
+  mode: B
+  definition: *id001
+  status: FAILED
+  sut: models
+  scope: Exploratory generic render-observe-repair, 2 cells (n=1 per model)
+  evidence:
+  - p0-model-slice/repair-compare-320.png
+  - acceptance-test-results.json#modelSlice haiku-repair-r1
+  defects:
+  - claude-haiku-5-5 fixed a real clipped table column but introduced a 5 px horizontal overflow at 320 px and reported success without re-rendering
+  remaining:
+  - Mandatory re-render after each repair; regression oracle; item bank with injected defects
+- id: INT-1
+  name: Visual-language coherence maintenance
+  tier: integrative
+  measurementTypes:
+  - oracle
+  - expert
+  mode: K
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: INT-2
+  name: Task decomposition and integration (white-box diagnostic only)
+  tier: integrative
+  measurementTypes:
+  - reference
+  mode: E2E
+  definition:
+    executable: partial
+    note: White-box only; not comparable across black-box SUTs.
+  status: BLOCKED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Human reference annotation / expert panel / audience study required (deferred by Development Mode)
+  - Item bank
+  note: White-box only; product is white-box available but no decomposition trace captured.
+- id: INT-3
+  name: Multimodal coordination
+  tier: integrative
+  measurementTypes:
+  - oracle
+  mode: K
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: INT-4
+  name: Constraint, restraint and trade-off management
+  tier: integrative
+  measurementTypes:
+  - oracle
+  - expert
+  mode: E2E
+  definition: *id001
+  status: NOT_TESTED
+  sut: none
+  scope: none
+  evidence: []
+  defects: []
+  remaining:
+  - Item bank with positive/negative/clean controls
+  - Calibrated oracle
+- id: INT-5
+  name: Feedback-driven iteration
+  tier: integrative
+  measurementTypes:
+  - expert
+  - oracle
+  mode: E2E
+  definition: *id001
+  status: PARTIALLY_VERIFIED
+  sut: product+models
+  scope: 'HMI arm, 2 cells: validation error -> fix; quality warning (duplicate_title) -> fix; preflight loop used'
+  evidence:
+  - p0-model-slice/cells/*-hmi-r1/calls.txt
+  - p0-model-slice/provenance-phase1.json
+  defects:
+  - n=2; product warnings did not catch 320 px legibility; no blind rating of whether iteration improved quality
+  remaining:
+  - Composition task K with scored before/after
+summary:
+  PARTIALLY_VERIFIED: 5
+  BLOCKED: 21
+  NOT_TESTED: 15
+  FAILED: 2

@@ -1,0 +1,1287 @@
+{
+ "schema": "vccf.acceptance.results/0.1",
+ "date": "2026-12-14",
+ "reviewer": "Claude (Opus 5.5) AI engineering acceptance; NOT human scientific review; reviewer authored VCCF v0.2/M0 (conflict disclosed)",
+ "baselines": {
+  "vccf": "5eac2b88e67f434480262bf9187e2815a0afa37b",
+  "product": "451afe1bc5e9c7b49bf7f53efc54313b416349db",
+  "productVersion": "0.30.7",
+  "node": "v22.23.3",
+  "browser": "159.0.8154.58",
+  "playwrightCore": "1.65.2",
+  "inputEvidenceArchiveSha256": "88b57dadf4e7ec74f99424935f9424a6d4b46e2f157e485f2ff15fded2eeb6f9",
+  "inputEvidenceHashVerified": true,
+  "acceptanceEvidenceArchive": "/Volumes/public/projects/vccf-acceptance-evidence-20261214/acceptance-evidence-20261214.tar.gz",
+  "acceptanceEvidenceSha256": "f044953757b78e292418a5a455ae207e3bb631006bd122efd40f1d8c058f34a9",
+  "productBuild": "git archive 451afe1 -> clean dir; npm ci; npm run build (widget 1166957 bytes)",
+  "deployedPageMatchesBuild": true
+ },
+ "claimedVsReproduced": [
+  {
+   "claim": "product regression 275/275",
+   "reproduced": "275/275",
+   "fail": 0,
+   "status": "REPRODUCED",
+   "note": "npm test covers only test/*.test.mjs; 40 browser/protocol scripts are outside the suite"
+  },
+  {
+   "claim": "PNG export 6/6",
+   "reproduced": "6/6",
+   "status": "REPRODUCED",
+   "note": "byte-identical to archived PNGs; sampled states differ in pixels; PNG integrity is self-reported by renderer then rechecked by adapter (same source)"
+  },
+  {
+   "claim": "browser configurations 12",
+   "reproduced": 12,
+   "status": "REPRODUCED"
+  },
+  {
+   "claim": "browser checks 33/33",
+   "reproduced": "33/33",
+   "status": "REPRODUCED_BUT_WEAK",
+   "note": "checks do not test containment/legibility; independent probes found failures the 33 checks pass"
+  },
+  {
+   "claim": "interaction states 123/123",
+   "reproduced": "123/123 (41 revenue states x 3 widths)",
+   "status": "REPRODUCED_BUT_NARROW",
+   "note": "one slider, text labels only; independent 81-state 2-D grid x 2 widths also correct; graphic (bar) consistency not machine-verified"
+  },
+  {
+   "claim": "VCCF recompute 21/21",
+   "reproduced": "21/21 on fresh run and on archive",
+   "status": "REPRODUCED_BUT_WEAK"
+  },
+  {
+   "claim": "fault-injection controls 5/5",
+   "reproduced": "5/5",
+   "status": "REPRODUCED_BUT_SELF_REFERENTIAL",
+   "note": "mutations target exactly the fields the checker asserts; they show the checker runs, not that it detects realistic defects"
+  },
+  {
+   "claim": "browser page errors 0",
+   "reproduced": 0,
+   "status": "REPRODUCED"
+  }
+ ],
+ "additionalRuns": {
+  "researchAdapterUnitTests": "6/6 pass",
+  "mcpProtocolScripts": {
+   "test/protocol.mjs": "exit 0",
+   "test/protocol-modern.mjs": "exit 0"
+  },
+  "vccfCheckPlan": "PASS: 6 public briefs, 6 mapped probe families, 72 planned unique run IDs; formal study NOT REGISTERED / NOT RUN",
+  "m0RenderProtocol": "consistency checks passed"
+ },
+ "independentProbes": {
+  "summary": {
+   "FAIL": 3,
+   "PASS": 45,
+   "WARN": 3
+  },
+  "results": [
+   {
+    "id": "timeline-320-animated-element-stays-in-frame",
+    "status": "FAIL",
+    "detail": {
+     "samples": 17,
+     "violatingTimes": [
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      6.5
+     ],
+     "maxOverlapPx2": 652
+    }
+   },
+   {
+    "id": "timeline-320-playback-rate",
+    "status": "PASS",
+    "detail": {
+     "rate": 0.997,
+     "t0": 0.0406,
+     "t1": 1.5405
+    }
+   },
+   {
+    "id": "timeline-320-stops-at-end-no-repeat",
+    "status": "PASS",
+    "detail": {
+     "time": 8,
+     "running": "false"
+    }
+   },
+   {
+    "id": "timeline-320-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "timeline-768-animated-element-stays-in-frame",
+    "status": "FAIL",
+    "detail": {
+     "samples": 17,
+     "violatingTimes": [
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      6.5
+     ],
+     "maxOverlapPx2": 3909
+    }
+   },
+   {
+    "id": "timeline-768-playback-rate",
+    "status": "PASS",
+    "detail": {
+     "rate": 0.993,
+     "t0": 0,
+     "t1": 1.4929
+    }
+   },
+   {
+    "id": "timeline-768-stops-at-end-no-repeat",
+    "status": "PASS",
+    "detail": {
+     "time": 8,
+     "running": "false"
+    }
+   },
+   {
+    "id": "timeline-768-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "timeline-1440-animated-element-stays-in-frame",
+    "status": "FAIL",
+    "detail": {
+     "samples": 17,
+     "violatingTimes": [
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      6.5
+     ],
+     "maxOverlapPx2": 7143
+    }
+   },
+   {
+    "id": "timeline-1440-playback-rate",
+    "status": "PASS",
+    "detail": {
+     "rate": 0.982,
+     "t0": 0,
+     "t1": 1.4772
+    }
+   },
+   {
+    "id": "timeline-1440-stops-at-end-no-repeat",
+    "status": "PASS",
+    "detail": {
+     "time": 8,
+     "running": "false"
+    }
+   },
+   {
+    "id": "timeline-1440-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "explorer-320-81-state-grid-text",
+    "status": "PASS",
+    "detail": {
+     "states": 81,
+     "wrong": []
+    }
+   },
+   {
+    "id": "explorer-320-margin-at-zero-revenue",
+    "status": "PASS",
+    "detail": {
+     "examples": [
+      "Margin —%"
+     ]
+    }
+   },
+   {
+    "id": "explorer-320-margin-value",
+    "status": "PASS",
+    "detail": {
+     "r": 200,
+     "c": 25,
+     "revenue": "Revenue 200",
+     "cost": "Costs 25",
+     "profit": "Profit 175",
+     "margin": "Margin 87.5%"
+    }
+   },
+   {
+    "id": "explorer-320-keyboard-arrow",
+    "status": "PASS",
+    "detail": {
+     "revenue": "Revenue 105",
+     "profit": "Profit 35",
+     "waitedForCondition": true
+    }
+   },
+   {
+    "id": "explorer-320-reset-button",
+    "status": "PASS",
+    "detail": {
+     "count": 1,
+     "after": [
+      "Revenue 100",
+      "Costs 70"
+     ]
+    }
+   },
+   {
+    "id": "explorer-320-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "explorer-1440-81-state-grid-text",
+    "status": "PASS",
+    "detail": {
+     "states": 81,
+     "wrong": []
+    }
+   },
+   {
+    "id": "explorer-1440-margin-at-zero-revenue",
+    "status": "PASS",
+    "detail": {
+     "examples": [
+      "Margin —%"
+     ]
+    }
+   },
+   {
+    "id": "explorer-1440-margin-value",
+    "status": "PASS",
+    "detail": {
+     "r": 200,
+     "c": 25,
+     "revenue": "Revenue 200",
+     "cost": "Costs 25",
+     "profit": "Profit 175",
+     "margin": "Margin 87.5%"
+    }
+   },
+   {
+    "id": "explorer-1440-keyboard-arrow",
+    "status": "PASS",
+    "detail": {
+     "revenue": "Revenue 105",
+     "profit": "Profit 35",
+     "waitedForCondition": true
+    }
+   },
+   {
+    "id": "explorer-1440-reset-button",
+    "status": "PASS",
+    "detail": {
+     "count": 1,
+     "after": [
+      "Revenue 100",
+      "Costs 70"
+     ]
+    }
+   },
+   {
+    "id": "explorer-1440-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "step-story-320-all-steps-reachable",
+    "status": "PASS",
+    "detail": {
+     "declared": 3,
+     "distinctNarrations": 3,
+     "visited": 3,
+     "backDisabledAtStart": true,
+     "visibleSetsDistinct": 3
+    }
+   },
+   {
+    "id": "step-story-320-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "step-story-1440-all-steps-reachable",
+    "status": "PASS",
+    "detail": {
+     "declared": 3,
+     "distinctNarrations": 3,
+     "visited": 3,
+     "backDisabledAtStart": true,
+     "visibleSetsDistinct": 3
+    }
+   },
+   {
+    "id": "step-story-1440-page-errors",
+    "status": "PASS",
+    "detail": []
+   },
+   {
+    "id": "brief-320-elements-inside-canvas",
+    "status": "PASS",
+    "detail": {
+     "outside": []
+    }
+   },
+   {
+    "id": "brief-320-min-rendered-font-px",
+    "status": "PASS",
+    "detail": {
+     "minDeclaredPx": 17.6777,
+     "scale": 0.632
+    }
+   },
+   {
+    "id": "step-story-320-elements-inside-canvas",
+    "status": "PASS",
+    "detail": {
+     "outside": []
+    }
+   },
+   {
+    "id": "step-story-320-min-rendered-font-px",
+    "status": "WARN",
+    "detail": {
+     "minDeclaredPx": 17.6777,
+     "scale": 0.329
+    }
+   },
+   {
+    "id": "timeline-320-elements-inside-canvas",
+    "status": "PASS",
+    "detail": {
+     "outside": []
+    }
+   },
+   {
+    "id": "timeline-320-min-rendered-font-px",
+    "status": "WARN",
+    "detail": {
+     "minDeclaredPx": 12,
+     "scale": 0.269
+    }
+   },
+   {
+    "id": "explorer-320-elements-inside-canvas",
+    "status": "PASS",
+    "detail": {
+     "outside": []
+    }
+   },
+   {
+    "id": "explorer-320-min-rendered-font-px",
+    "status": "WARN",
+    "detail": {
+     "minDeclaredPx": 12,
+     "scale": 0.329
+    }
+   },
+   {
+    "id": "fault-duplicate-element-id",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"Duplicate identifiers\"}]"
+    }
+   },
+   {
+    "id": "fault-element-outside-canvas",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"origin\\\": \\\"number\\\",\\n    \\\"code\\\": \\\"too_big\\\",\\n    \\\"maximum\\\": 1600,\\n    \\\"inclusive\\\": true,\\n    \\\"path\\\": [\\n    "
+    }
+   },
+   {
+    "id": "fault-negative-size",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"origin\\\": \\\"number\\\",\\n    \\\"code\\\": \\\"too_small\\\",\\n    \\\"minimum\\\": 8,\\n    \\\"inclusive\\\": true,\\n    \\\"path\\\": [\\n     "
+    }
+   },
+   {
+    "id": "fault-unknown-kind",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [],\\n    \\\"note\\\": \\\"No matching discriminator\\\",\\n    \\\"discriminator\\\": \\\"ki"
+    }
+   },
+   {
+    "id": "fault-nan-coordinate",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"expected\\\": \\\"number\\\",\\n    \\\"code\\\": \\\"invalid_type\\\",\\n    \\\"path\\\": [\\n      \\\"elements\\\",\\n      0,\\n      \\\"y\\\"\\n   "
+    }
+   },
+   {
+    "id": "fault-timeline-track-missing-element",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"Invalid timeline track: ghost\"}]"
+    }
+   },
+   {
+    "id": "fault-timeline-frame-beyond-duration",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"Timeline keyframes must span duration in order and fit canvas: series\"}]"
+    }
+   },
+   {
+    "id": "fault-timeline-moves-element-out-of-canvas",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"origin\\\": \\\"number\\\",\\n    \\\"code\\\": \\\"too_big\\\",\\n    \\\"maximum\\\": 1600,\\n    \\\"inclusive\\\": true,\\n    \\\"path\\\": [\\n    "
+    }
+   },
+   {
+    "id": "fault-explorer-formula-unknown-variable",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"Formula must reference an earlier value: zz\"}]"
+    }
+   },
+   {
+    "id": "fault-explorer-initial-outside-range",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"Invalid variable: r\"}]"
+    }
+   },
+   {
+    "id": "fault-explorer-binding-unknown-element",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"Invalid binding: ghost:text:0:0:\"}]"
+    }
+   },
+   {
+    "id": "fault-empty-document",
+    "status": "PASS",
+    "detail": {
+     "rejected": true,
+     "message": "[{\"type\":\"text\",\"text\":\"MCP error -32602: Input validation error: Invalid arguments for tool create_brief: Invalid input: expected string, received undefined at"
+    }
+   },
+   {
+    "id": "render-stepped-story-time-2",
+    "status": "PASS",
+    "detail": {
+     "expectError": true,
+     "errored": true,
+     "http": 200,
+     "message": "[{\"type\":\"text\",\"text\":\"Continuous time requires an explicit story timeline; use the initial frame for stepped stories\"}]",
+     "structuredKeys": null
+    }
+   },
+   {
+    "id": "render-timeline-time-99",
+    "status": "PASS",
+    "detail": {
+     "expectError": true,
+     "errored": true,
+     "http": 200,
+     "message": "[{\"type\":\"text\",\"text\":\"Requested time outside rendered timeline\"}]",
+     "structuredKeys": null
+    }
+   },
+   {
+    "id": "render-timeline-time-4",
+    "status": "PASS",
+    "detail": {
+     "expectError": false,
+     "errored": false,
+     "http": 200,
+     "message": "[{\"type\":\"image\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAACJgAAAg0CAYAAAD/MF6WAAAQAElEQVR4AeydB5zURBvG37uzYQGxYgV7QbBhQZCqFKWDYANFEKUISBMQEJBepaNSBFFEKYJIE+m9KkVFsKAfSi8KAir47RPJmc0muzO72XrP/S6bycw77Z/JZMo7k/R",
+     "structuredKeys": [
+      "format",
+      "mimeType",
+      "bytes",
+      "sha256",
+      "scope"
+     ]
+    }
+   }
+  ]
+ },
+ "selfCorrections": [
+  "v1 run: explorer keyboard (320) and reset-button FAILs were acceptance-test timing bugs (labels read before async update). Retested with condition waits: PASS. v1 kept, marked SUPERSEDED.",
+  "v1 run: render_work probes errored because acceptance server lacked CHROME_PATH; two 'expected error' probes wrongly scored PASS (false success in acceptance harness). v2 classifies launch errors as ENV_ERROR and re-ran with CHROME_PATH.",
+  "Artifact observer reported 0 clipped containers for haiku-native-r1 at 320px, but the screenshot shows a clipped table column (false negative of acceptance tooling)."
+ ],
+ "modelSlice": {
+  "brief": "P0-S1 (public, contaminated by definition)",
+  "channel": "Claude desktop Agent subagents; model aliases sonnet/haiku resolved to observed IDs below; host system prompt and user CLAUDE.md present (~77k cached tokens per call); cost not reported (null)",
+  "status": "RECORDED_EXPLORATORY_NOT_REGISTERED",
+  "cells": [
+   {
+    "cell": "haiku-hmi-r1",
+    "status": "RECORDED",
+    "promptSha256": "50d9d7ff99f64c80a0f505a363e3cd26accbf7907d3b29f6915115dc527637aa",
+    "modelIds": [
+     "claude-haiku-5-5"
+    ],
+    "outputTokens": 7317,
+    "cacheCreationTokens": 93119,
+    "cacheReadTokens": 657839,
+    "costUsd": null,
+    "toolCalls": [
+     "ToolSearch",
+     "mcp__vibe-monitor__vibe_session_start",
+     "Read",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "final-arguments.json": {
+      "bytes": 1766,
+      "sha256": "709f9a39f1ed9bea5e9961c33b8aa0f3068454a05cf78d13a7ebce0beb02aa4e"
+     }
+    },
+    "contract": null,
+    "replay": {
+     "rpcError": null,
+     "isError": null,
+     "hasPresentation": true,
+     "qualityWarnings": [],
+     "grammar": "artboard"
+    },
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 7.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "e86474cbea7d2ffdb5e78bc917085db54b4e58bf9b50eea31768d1a6751b63b3",
+      "factsTrue": 6,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": false,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 18.125,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "869fce6da3a96f2c3137bc2f1da373b03d4e97728f8fbbd82993d16787cc6144",
+      "factsTrue": 6,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": false,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "haiku-native-r1",
+    "status": "RECORDED",
+    "promptSha256": "4f7e0f6ae80eb816393441a5bf7b3d5c1ccbfa4bf89e59b9cbe1f4076ed06ae7",
+    "modelIds": [
+     "claude-haiku-5-5"
+    ],
+    "outputTokens": 3078,
+    "cacheCreationTokens": 78800,
+    "cacheReadTokens": 142067,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 3611,
+      "sha256": "8a088594fe631701b496d1d22d17e0645ece09871b8e5b49f4b48a6cb9cc62a5"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 3611
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "69866403f89d2c06b08f183e34c36b1dee6e4b0a722a22ed7c1cd1bb9e401ff9",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "f4b2592c685d618e2fae8ff7ca072688f7a5c02dd8ed6a989b41f49f74601546",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "haiku-native-r2",
+    "status": "RECORDED",
+    "promptSha256": "f161a5a2cc033aa1a4ea22c363e795536ffc227192087fe38ee1d0f3ad9d935f",
+    "modelIds": [
+     "claude-haiku-5-5"
+    ],
+    "outputTokens": 2737,
+    "cacheCreationTokens": 78459,
+    "cacheReadTokens": 141678,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 3997,
+      "sha256": "105d13d7acce2b14a650a2f9bda24745ae07c44824f940e65cd33d621d98189a"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 3997
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 5.76,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "6acc0adf8e9479c3251990edc420e390e3009ed2148b51226b884a86ad5c04ab",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 13.76,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "f7c8b9c57e89cf8f6303b346376f419f0ce07c57db827a87631cfd572075cbe8",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "haiku-transplant-r1",
+    "status": "RECORDED",
+    "promptSha256": "2a13cee0a5577afe329e5e63f825087595a2f6445f89be6aea9d07e8afe91155",
+    "modelIds": [
+     "claude-haiku-5-5"
+    ],
+    "outputTokens": 2718,
+    "cacheCreationTokens": 80565,
+    "cacheReadTokens": 144034,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 3529,
+      "sha256": "c50160cbe544bebd63fe510abfefde545157ff5375b7538f73ef75194cd1965b"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 3529
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": true,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 3,
+      "screenshotSha256": "03dc3809c58a0755897664527d9bb40e12a2e567bae65859c9567bcc0b58cafa",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "396b3cd12d73d08a99eb78a27d08abac1fb61f25c6d71f6f4418aca0d20a37c4",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "sonnet-hmi-r1",
+    "status": "RECORDED",
+    "promptSha256": "bc0d3896d3a6379ffd292259faabcc007a8573ae1ce891cb0202acd3f7890012",
+    "modelIds": [
+     "claude-sonnet-5-5"
+    ],
+    "outputTokens": 4268,
+    "cacheCreationTokens": 96988,
+    "cacheReadTokens": 800562,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Bash",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "final-arguments.json": {
+      "bytes": 2689,
+      "sha256": "c453b5af44c599318d3aaa277b766de1397f734a808ee61145f76daf89623d9a"
+     }
+    },
+    "contract": null,
+    "replay": {
+     "rpcError": null,
+     "isError": null,
+     "hasPresentation": true,
+     "qualityWarnings": [],
+     "grammar": "artboard"
+    },
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 6.458181818181818,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "8b3c922c1fb84f9c3f765811830ca6f69ece4e5e66f5f9485c8dbc4e17a5176c",
+      "factsTrue": 5,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": false,
+       "statesCostlier20": false,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 15.818181818181818,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "d804d33f91264157bb9c5c7512a40439a5efc89c14cbc32b95c96d5f4bb499cf",
+      "factsTrue": 5,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": false,
+       "statesCostlier20": false,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "sonnet-native-r1",
+    "status": "RECORDED",
+    "promptSha256": "b4045d1507aeb1ebfa9659c83eaa5f48cb7bbe596d5b85c68aa17ead7e49bcf1",
+    "modelIds": [
+     "claude-sonnet-5-5"
+    ],
+    "outputTokens": 1464,
+    "cacheCreationTokens": 77123,
+    "cacheReadTokens": 141561,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 2458,
+      "sha256": "82aa8074db0f454d850d84f955e1bdb7cae0e869ad8a7b09e93d4420d92e913e"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 2458
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "0d059b6a542acd2e8f2b37f12192854ea36a9f6766df1d7bd9f7441bc827e3e1",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "eeb39c914437a8cb76e993320e143d25d3b9ca4a2f58f87bab501175232a4884",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "sonnet-native-r2",
+    "status": "RECORDED",
+    "promptSha256": "c76a4e7e83fb3aa1bae902be134b55de5191d5360a28cf235049e282ffe86437",
+    "modelIds": [
+     "claude-sonnet-5-5"
+    ],
+    "outputTokens": 2265,
+    "cacheCreationTokens": 77924,
+    "cacheReadTokens": 141561,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 3958,
+      "sha256": "cf75253fbf9e68dc8fc300798b79a3584390b66d073de25e4abb0bcc6f2b71e0"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 3958
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 8.598958333333334,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "028d519b6ca24685e1c0f5c551ea9fb1261957f1c6043fb32f37a532d5ef60fd",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 13.6,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "677e1de275e0b718830dcd0f86841c7951cb9a0a1cc782440d0655e505deef9c",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "sonnet-transplant-r1",
+    "status": "RECORDED",
+    "promptSha256": "c1ae24225efed74d6741c840c8f3d3d8fe9a378f23dbb0c37b1b981128fdbc58",
+    "modelIds": [
+     "claude-sonnet-5-5"
+    ],
+    "outputTokens": 1602,
+    "cacheCreationTokens": 79386,
+    "cacheReadTokens": 143686,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 2910,
+      "sha256": "ec7d6c3f08b061dd9ea72bc15fd82dfd3e78dab1f7974bee071f304ca73db6c2"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 2910
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 13.6,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "c2e1ac4db1c3fed29509a75897e866ea4e9c682a87a9c1e9f937a147cbcc2bf5",
+      "factsTrue": 6,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": false,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 13.6,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "b707ae738dc86d690405b1499070284d53e22589361c7059385f484eff5ea323",
+      "factsTrue": 6,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": false,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "haiku-repair-r1",
+    "status": "RECORDED",
+    "promptSha256": "a82374648c7d83dfa10d4f698b0a50a2b629a079eea677e34cbd09666ac399bf",
+    "modelIds": [
+     "claude-haiku-5-5"
+    ],
+    "outputTokens": 4882,
+    "cacheCreationTokens": 55618,
+    "cacheReadTokens": 251464,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Read",
+     "Read",
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 4288,
+      "sha256": "3b470024a5b073600a9168bb3807a8f0df962ac6fbcd385998a3c42c12b61b7f"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 4288
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": true,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 8,
+      "screenshotSha256": "363c808fc9bfecdb5915555a8fd8b56cf2513e0e0a3b1510e38af4b27208384e",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 14.4,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "f4b2592c685d618e2fae8ff7ca072688f7a5c02dd8ed6a989b41f49f74601546",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   },
+   {
+    "cell": "sonnet-repair-r1",
+    "status": "RECORDED",
+    "promptSha256": "e6a86c060f93594643a85de2710561840973a0ea962b7de305136b0579001dc2",
+    "modelIds": [
+     "claude-sonnet-5-5"
+    ],
+    "outputTokens": 2044,
+    "cacheCreationTokens": 52375,
+    "cacheReadTokens": 249381,
+    "costUsd": null,
+    "toolCalls": [
+     "Read",
+     "Read",
+     "Read",
+     "Read",
+     "Write"
+    ],
+    "wallSeconds": null,
+    "files": {
+     "artifact.html": {
+      "bytes": 2670,
+      "sha256": "05ab0cd1ba4f240cc800323c64ed7269e5bd5f489c83d1de908634e29fadb084"
+     }
+    },
+    "contract": {
+     "startsWithDoctypeOrHtml": true,
+     "hasScript": false,
+     "hasRemote": false,
+     "under6000": true,
+     "chars": 2670
+    },
+    "replay": null,
+    "observations": [
+     {
+      "width": 320,
+      "horizontalOverflow": false,
+      "minFontPx": 15.2,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "9fb62c92454fbccca758c2097de5aeb745231190fb9cec398f15d6445188bc3a",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     },
+     {
+      "width": 768,
+      "horizontalOverflow": false,
+      "minFontPx": 15.2,
+      "clippedTextContainers": 0,
+      "offscreenTextNodes": 0,
+      "screenshotSha256": "07d1a06830821685be644d6540c6ac4f2b13aad974e3844021e6ce9548a95e3c",
+      "factsTrue": 7,
+      "facts": {
+       "mentions30min": true,
+       "mentions50min": true,
+       "mentions45credits": true,
+       "mentions25credits": true,
+       "statesFaster20": true,
+       "statesCostlier20": true,
+       "mentionsWaitingExcluded": true
+      }
+     }
+    ]
+   }
+  ],
+  "protocolDeviations": [
+   "haiku-hmi-r1 called ToolSearch and a Vibe Monitor tool (host CLAUDE.md instruction) outside permitted tools",
+   "sonnet-hmi-r1 wrote and executed a local python helper to build JSON (only curl/Write permitted)",
+   "haiku-hmi-r1 wrote final-arguments.json via cp in Bash instead of Write"
+  ],
+  "notMatched": "budgets not matched; one run per arm except native (2); no blinding; no human rating; n=1 brief; no inferential claim"
+ },
+ "notRun": [
+  "full P-0 72 cells",
+  "P-0 atomic probe families A1-A6 item banks",
+  "M1 capability estimates (43 items)",
+  "M2 attribution / ablation / predictive validity",
+  "human expert or audience ratings",
+  "EVA-D/EVA-I model generation",
+  "cross-provider models"
+ ]
+}
