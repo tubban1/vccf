@@ -1,9 +1,10 @@
-# VCCF / Help Me Understand separation
+# Repository separation — staged migration
 
-Status: staged migration, pending independent review and production cutover.
+- Research: existing `tubban1/world2-visual`, branch `research/vccf-separation` contains only the research draft, review protocol and static research site. Existing main and history are preserved until product cutover.
+- Product: intended `tubban1/help-me-understand`, baseline `927b4defaeffc0889a00eea1950f1b85e6d88b01`. Copy Git history and code, independently verify install, test, build and live MCP operations before changing production Git connection. Preserve local untracked work.
+- Preserve existing Vercel project ID `prj_jnO8yCdAXidbhEApyjn7DidqJI4x` for product continuity. Retain `visual.world2.co/mcp` and verify the added product alias `help-me-understand.world2.co`. Do not redirect MCP POST requests to the research site.
+- Research project: intended Vercel `vccf` with root `vccf-site`, served at `vccf.world2.co`. Before cutover, build from the research branch only. Afterwards set its production branch to research main and remove the temporary branch guard.
+- Claude review deliverables: `VCCF-v0.1-independent-review.md`, `VCCF-v0.2-proposed.md`, `vccf-capability-mapping.yaml`. Do not modify original review inputs or product code during research review.
+- No destructive main-branch changes, history rewriting, permission escalation, or license selection. Production cutover requires verified independent product GitHub repository and deployment, environment parity, browser/MCP smoke tests, and rollback readiness.
 
-- `tubban1/world2-visual` becomes the independent VCCF research project; retain its history. The two v0.1 inputs are immutable review inputs, not an approved standard.
-- `tubban1/help-me-understand` is the intended independent reference implementation; seed from product commit `927b4defaeffc0889a00eea1950f1b85e6d88b01` and preserve history. Never overwrite local untracked work.
-- Existing production `https://visual.world2.co/mcp` must remain operational for installed clients until the product deployment and endpoint compatibility are verified. Do not redirect MCP POST requests to a research site. Proposed separate research domain: `vccf.world2.co`. Proposed product alias: `help-me-understand.world2.co`.
-- Review outputs belong to VCCF, not the product. Keep licenses unresolved until rights review. No product conformance claim before independent evaluation.
-- Gate removal of product code from VCCF main on independent repository, verified build, deployment configuration, domain/endpoint smoke tests and rollback readiness.
+This branch is a staging milestone, not a declaration that the migration is finished.
