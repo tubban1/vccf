@@ -9,6 +9,7 @@ import {promisify} from "node:util";
 import {performance} from "node:perf_hooks";
 import {homedir} from "node:os";
 const exec=promisify(execFile);
+function execPrompt(bin,args,prompt,opts){return new Promise((resolve,reject)=>{const child=execFile(bin,args,opts,(error,stdout,stderr)=>{if(error){error.stdout=stdout;error.stderr=stderr;reject(error)}else resolve({stdout,stderr})});child.stdin.on("error",()=>{});child.stdin.end(prompt);});}
 const out=resolve(process.argv[2]||"");
 if(!process.argv[2]||!process.env.VCCF_PLAYWRIGHT_PATH)throw Error("Specify new output directory and VCCF_PLAYWRIGHT_PATH (pinned playwright-core package)");
 await mkdir(out,{recursive:false,mode:0o700});
@@ -27,10 +28,10 @@ function clean(s){return String(s).trim().replace(/^\s*```(?:html|json|svg)?\s*/
 async function generate(id,model,prompt,image){
  const started=performance.now(),args=["-p","--model",model,"--output-format","stream-json","--verbose","--no-session-persistence","--strict-mcp-config","--setting-sources","","--permission-mode","dontAsk","--system-prompt",system,"--max-budget-usd","0.08","--tools",image?"Read":""];
  if(image)args.push("--allowedTools","Read("+image+")");
- args.push(prompt);
+
  await save(id+"-prompt.txt",prompt);
  let raw="",stderr="",exitCode=0;
- try{const x=await exec(process.env.CLAUDE_BIN||join(homedir(),".local/bin/claude"),args,{cwd:out,timeout:100000,maxBuffer:16000000});raw=x.stdout;stderr=x.stderr;}
+ try{const x=await execPrompt(process.env.CLAUDE_BIN||join(homedir(),".local/bin/claude"),args,prompt,{cwd:out,timeout:100000,maxBuffer:16000000});raw=x.stdout;stderr=x.stderr;}
  catch(e){raw=e.stdout??"";stderr=e.stderr??String(e.message);exitCode=typeof e.code==="number"?e.code:1;}
  await save(id+"-cli.ndjson",raw);await save(id+"-stderr.txt",stderr);
  const events=raw.split(/\r?\n/).filter(Boolean).flatMap(line=>{try{return[JSON.parse(line)]}catch{return[]}});
