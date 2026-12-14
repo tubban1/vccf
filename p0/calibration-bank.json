@@ -1,0 +1,966 @@
+{
+  "schema": "vccf.calibration-bank/0.1",
+  "scope": "Public paired synthetic browser calibration, not formal item-bank, model or capability evidence. P5 geometry proxies only, not perception from pixels.",
+  "cases": [
+    {
+      "id": "R1-01-clean",
+      "family": "R1",
+      "variant": 0,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-01-fault",
+      "family": "R1",
+      "variant": 0,
+      "width": 320,
+      "fault": "small",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-02-clean",
+      "family": "R1",
+      "variant": 1,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-02-fault",
+      "family": "R1",
+      "variant": 1,
+      "width": 768,
+      "fault": "clip",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-03-clean",
+      "family": "R1",
+      "variant": 2,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-03-fault",
+      "family": "R1",
+      "variant": 2,
+      "width": 320,
+      "fault": "hidden",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-04-clean",
+      "family": "R1",
+      "variant": 3,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-04-fault",
+      "family": "R1",
+      "variant": 3,
+      "width": 768,
+      "fault": "overflow",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-05-clean",
+      "family": "R1",
+      "variant": 4,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-05-fault",
+      "family": "R1",
+      "variant": 4,
+      "width": 320,
+      "fault": "offscreen",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-06-clean",
+      "family": "R1",
+      "variant": 5,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-06-fault",
+      "family": "R1",
+      "variant": 5,
+      "width": 768,
+      "fault": "small",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-07-clean",
+      "family": "R1",
+      "variant": 6,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-07-fault",
+      "family": "R1",
+      "variant": 6,
+      "width": 320,
+      "fault": "clip",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-08-clean",
+      "family": "R1",
+      "variant": 7,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-08-fault",
+      "family": "R1",
+      "variant": 7,
+      "width": 768,
+      "fault": "hidden",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-09-clean",
+      "family": "R1",
+      "variant": 8,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-09-fault",
+      "family": "R1",
+      "variant": 8,
+      "width": 320,
+      "fault": "overflow",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R1-10-clean",
+      "family": "R1",
+      "variant": 9,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R1-10-fault",
+      "family": "R1",
+      "variant": 9,
+      "width": 768,
+      "fault": "offscreen",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-01-clean",
+      "family": "R2",
+      "variant": 0,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-01-fault",
+      "family": "R2",
+      "variant": 0,
+      "width": 320,
+      "fault": "open",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-02-clean",
+      "family": "R2",
+      "variant": 1,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-02-fault",
+      "family": "R2",
+      "variant": 1,
+      "width": 768,
+      "fault": "wrong-vertex",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-03-clean",
+      "family": "R2",
+      "variant": 2,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-03-fault",
+      "family": "R2",
+      "variant": 2,
+      "width": 320,
+      "fault": "open",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-04-clean",
+      "family": "R2",
+      "variant": 3,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-04-fault",
+      "family": "R2",
+      "variant": 3,
+      "width": 768,
+      "fault": "wrong-vertex",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-05-clean",
+      "family": "R2",
+      "variant": 4,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-05-fault",
+      "family": "R2",
+      "variant": 4,
+      "width": 320,
+      "fault": "open",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-06-clean",
+      "family": "R2",
+      "variant": 5,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-06-fault",
+      "family": "R2",
+      "variant": 5,
+      "width": 768,
+      "fault": "wrong-vertex",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-07-clean",
+      "family": "R2",
+      "variant": 6,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-07-fault",
+      "family": "R2",
+      "variant": 6,
+      "width": 320,
+      "fault": "open",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-08-clean",
+      "family": "R2",
+      "variant": 7,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-08-fault",
+      "family": "R2",
+      "variant": 7,
+      "width": 768,
+      "fault": "wrong-vertex",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-09-clean",
+      "family": "R2",
+      "variant": 8,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-09-fault",
+      "family": "R2",
+      "variant": 8,
+      "width": 320,
+      "fault": "open",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R2-10-clean",
+      "family": "R2",
+      "variant": 9,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R2-10-fault",
+      "family": "R2",
+      "variant": 9,
+      "width": 768,
+      "fault": "wrong-vertex",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-01-clean",
+      "family": "R3",
+      "variant": 0,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-01-fault",
+      "family": "R3",
+      "variant": 0,
+      "width": 320,
+      "fault": "wrong-width",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-02-clean",
+      "family": "R3",
+      "variant": 1,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-02-fault",
+      "family": "R3",
+      "variant": 1,
+      "width": 768,
+      "fault": "wrong-label",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-03-clean",
+      "family": "R3",
+      "variant": 2,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-03-fault",
+      "family": "R3",
+      "variant": 2,
+      "width": 320,
+      "fault": "wrong-baseline",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-04-clean",
+      "family": "R3",
+      "variant": 3,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-04-fault",
+      "family": "R3",
+      "variant": 3,
+      "width": 768,
+      "fault": "wrong-width",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-05-clean",
+      "family": "R3",
+      "variant": 4,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-05-fault",
+      "family": "R3",
+      "variant": 4,
+      "width": 320,
+      "fault": "wrong-label",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-06-clean",
+      "family": "R3",
+      "variant": 5,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-06-fault",
+      "family": "R3",
+      "variant": 5,
+      "width": 768,
+      "fault": "wrong-baseline",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-07-clean",
+      "family": "R3",
+      "variant": 6,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-07-fault",
+      "family": "R3",
+      "variant": 6,
+      "width": 320,
+      "fault": "wrong-width",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-08-clean",
+      "family": "R3",
+      "variant": 7,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-08-fault",
+      "family": "R3",
+      "variant": 7,
+      "width": 768,
+      "fault": "wrong-label",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-09-clean",
+      "family": "R3",
+      "variant": 8,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-09-fault",
+      "family": "R3",
+      "variant": 8,
+      "width": 320,
+      "fault": "wrong-baseline",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R3-10-clean",
+      "family": "R3",
+      "variant": 9,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R3-10-fault",
+      "family": "R3",
+      "variant": 9,
+      "width": 768,
+      "fault": "wrong-width",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-01-clean",
+      "family": "R4",
+      "variant": 0,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-01-fault",
+      "family": "R4",
+      "variant": 0,
+      "width": 320,
+      "fault": "arithmetic",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-02-clean",
+      "family": "R4",
+      "variant": 1,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-02-fault",
+      "family": "R4",
+      "variant": 1,
+      "width": 768,
+      "fault": "stale-mark",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-03-clean",
+      "family": "R4",
+      "variant": 2,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-03-fault",
+      "family": "R4",
+      "variant": 2,
+      "width": 320,
+      "fault": "reset",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-04-clean",
+      "family": "R4",
+      "variant": 3,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-04-fault",
+      "family": "R4",
+      "variant": 3,
+      "width": 768,
+      "fault": "disabled",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-05-clean",
+      "family": "R4",
+      "variant": 4,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-05-fault",
+      "family": "R4",
+      "variant": 4,
+      "width": 320,
+      "fault": "range",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-06-clean",
+      "family": "R4",
+      "variant": 5,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-06-fault",
+      "family": "R4",
+      "variant": 5,
+      "width": 768,
+      "fault": "arithmetic",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-07-clean",
+      "family": "R4",
+      "variant": 6,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-07-fault",
+      "family": "R4",
+      "variant": 6,
+      "width": 320,
+      "fault": "stale-mark",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-08-clean",
+      "family": "R4",
+      "variant": 7,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-08-fault",
+      "family": "R4",
+      "variant": 7,
+      "width": 768,
+      "fault": "reset",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-09-clean",
+      "family": "R4",
+      "variant": 8,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-09-fault",
+      "family": "R4",
+      "variant": 8,
+      "width": 320,
+      "fault": "disabled",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R4-10-clean",
+      "family": "R4",
+      "variant": 9,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R4-10-fault",
+      "family": "R4",
+      "variant": 9,
+      "width": 768,
+      "fault": "range",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-01-clean",
+      "family": "R5",
+      "variant": 0,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-01-fault",
+      "family": "R5",
+      "variant": 0,
+      "width": 320,
+      "fault": "reverse",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-02-clean",
+      "family": "R5",
+      "variant": 1,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-02-fault",
+      "family": "R5",
+      "variant": 1,
+      "width": 768,
+      "fault": "extra-lamp",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-03-clean",
+      "family": "R5",
+      "variant": 2,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-03-fault",
+      "family": "R5",
+      "variant": 2,
+      "width": 320,
+      "fault": "wrong-order",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-04-clean",
+      "family": "R5",
+      "variant": 3,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-04-fault",
+      "family": "R5",
+      "variant": 3,
+      "width": 768,
+      "fault": "pause",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-05-clean",
+      "family": "R5",
+      "variant": 4,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-05-fault",
+      "family": "R5",
+      "variant": 4,
+      "width": 320,
+      "fault": "replay",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-06-clean",
+      "family": "R5",
+      "variant": 5,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-06-fault",
+      "family": "R5",
+      "variant": 5,
+      "width": 768,
+      "fault": "reverse",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-07-clean",
+      "family": "R5",
+      "variant": 6,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-07-fault",
+      "family": "R5",
+      "variant": 6,
+      "width": 320,
+      "fault": "extra-lamp",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-08-clean",
+      "family": "R5",
+      "variant": 7,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-08-fault",
+      "family": "R5",
+      "variant": 7,
+      "width": 768,
+      "fault": "wrong-order",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-09-clean",
+      "family": "R5",
+      "variant": 8,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-09-fault",
+      "family": "R5",
+      "variant": 8,
+      "width": 320,
+      "fault": "pause",
+      "expected": "FAIL"
+    },
+    {
+      "id": "R5-10-clean",
+      "family": "R5",
+      "variant": 9,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "R5-10-fault",
+      "family": "R5",
+      "variant": 9,
+      "width": 768,
+      "fault": "replay",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-01-clean",
+      "family": "P5",
+      "variant": 0,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-01-fault",
+      "family": "P5",
+      "variant": 0,
+      "width": 320,
+      "fault": "overlap",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-02-clean",
+      "family": "P5",
+      "variant": 1,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-02-fault",
+      "family": "P5",
+      "variant": 1,
+      "width": 768,
+      "fault": "clip",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-03-clean",
+      "family": "P5",
+      "variant": 2,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-03-fault",
+      "family": "P5",
+      "variant": 2,
+      "width": 320,
+      "fault": "small",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-04-clean",
+      "family": "P5",
+      "variant": 3,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-04-fault",
+      "family": "P5",
+      "variant": 3,
+      "width": 768,
+      "fault": "hidden",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-05-clean",
+      "family": "P5",
+      "variant": 4,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-05-fault",
+      "family": "P5",
+      "variant": 4,
+      "width": 320,
+      "fault": "offscreen",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-06-clean",
+      "family": "P5",
+      "variant": 5,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-06-fault",
+      "family": "P5",
+      "variant": 5,
+      "width": 768,
+      "fault": "overlap",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-07-clean",
+      "family": "P5",
+      "variant": 6,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-07-fault",
+      "family": "P5",
+      "variant": 6,
+      "width": 320,
+      "fault": "clip",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-08-clean",
+      "family": "P5",
+      "variant": 7,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-08-fault",
+      "family": "P5",
+      "variant": 7,
+      "width": 768,
+      "fault": "small",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-09-clean",
+      "family": "P5",
+      "variant": 8,
+      "width": 320,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-09-fault",
+      "family": "P5",
+      "variant": 8,
+      "width": 320,
+      "fault": "hidden",
+      "expected": "FAIL"
+    },
+    {
+      "id": "P5-10-clean",
+      "family": "P5",
+      "variant": 9,
+      "width": 768,
+      "fault": null,
+      "expected": "PASS"
+    },
+    {
+      "id": "P5-10-fault",
+      "family": "P5",
+      "variant": 9,
+      "width": 768,
+      "fault": "offscreen",
+      "expected": "FAIL"
+    }
+  ]
+}

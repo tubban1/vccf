@@ -1,0 +1,38 @@
+name: Independent browser calibration
+on:
+  push:
+    paths:
+      - 'p0/calibration-bank.json'
+      - 'p0/tools/calibrate_bank.mjs'
+      - 'p0/tools/render_oracles.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/browser-calibration.yml'
+  pull_request:
+    paths:
+      - 'p0/calibration-bank.json'
+      - 'p0/tools/calibrate_bank.mjs'
+      - 'p0/tools/render_oracles.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/browser-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Real browser calibration
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          test -x "$CHROME_PATH"
+          node p0/tools/calibrate_bank.mjs /tmp/vccf-calibration
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: calibration-evidence
+          path: /tmp/vccf-calibration
+          retention-days: 30
