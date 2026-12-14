@@ -13,6 +13,10 @@ Independent, research-driven, technology-neutral capability framework for explan
 
 The v0.2 proposal distinguishes mechanisms, system capabilities, artifact attributes, outcomes, non-functional requirements and generalization axes. It proposes 38 capabilities in six domains, five integrative capabilities, and six falsifiable research hypotheses. These are candidate constructs and hypotheses, not empirical findings.
 
+## Engineering calibration
+
+The [public development calibration](p0/development-results/20261214-engineering-calibration.md) covers six synthetic oracle families and uses independently installed browser dependencies. This is not a validated capability score, formal experiment, or aesthetic assessment.
+
 ## Next research gates
 
 1. Independent human methods and information-design review of P0 findings and the proposed capability taxonomy.
