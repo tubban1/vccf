@@ -18,7 +18,7 @@ async function observe(output,{widths},external,save){
  if(external){
   const args=JSON.parse(output);if(!args||Object.keys(args).some(k=>!["document","artboard","portrait","narrowLayout","directionPlan","chartDecision"].includes(k)))throw Error("external args outside explicit allowlist");
   const r=await fetch(new URL("/mcp",base),{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream","MCP-Protocol-Version":"2025-06-18"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"create_brief",arguments:args}}),redirect:"error",signal:AbortSignal.timeout(30000)});
-  rpc=await r.json();await save("mcp-response.json",rpc);if(!r.ok||rpc.error||rpc.result?.isError||!rpc.result?.structuredContent?.presentation)throw Error("external system rejected arguments");
+  rpc=await r.json();if(rpc.result?._meta?.["world2/feedback"])delete rpc.result._meta["world2/feedback"];await save("mcp-response.json",rpc);if(!r.ok||rpc.error||rpc.result?.isError||!rpc.result?.structuredContent?.presentation)throw Error("external system rejected arguments");
  }else if(!/^<!doctype\s+html|^<html[\s>]/i.test(output.trim())||output.length>120000)throw Error("invalid complete bounded HTML");
  const b=await getBrowser(),results=[];
  for(const width of widths){

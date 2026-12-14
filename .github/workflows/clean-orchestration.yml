@@ -22,3 +22,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test p0/tools/provider_channel.test.mjs p0/tools/clean_arm.test.mjs
       - run: python3 p0/tools/check_independence.py
+      - name: Verify blocked evidence without live keys or provider spend
+        run: |
+          python3 -m pip install -r p0/requirements-evidence.txt
+          node --input-type=module -e 'import {writeFileSync} from "node:fs";writeFileSync("/tmp/vccf-no-live.json",JSON.stringify({provider:"anthropic",model:"synthetic-ci-placeholder-not-live",researchCommit:process.env.GITHUB_SHA,sutCommit:"78bdc2d41eba13b45ded56380fdc3f880bcb2c24",sutOrigin:"http://127.0.0.1:4182/",maxOutputTokens:100}))'
+          set +e
+          VCCF_ALLOW_LIVE=0 node p0/tools/run_clean_slice.mjs /tmp/vccf-no-live.json /tmp/vccf-blocked
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          python3 p0/tools/validate_evidence.py /tmp/vccf-blocked/native-first /tmp/vccf-blocked/native-second /tmp/vccf-blocked/prompt-transplant /tmp/vccf-blocked/external-system /tmp/vccf-blocked/generic-render-repair
+          python3 -c 'import json; p=json.load(open("/tmp/vccf-blocked/summary.json")); assert len(p["rows"])==5 and all(r["status"]=="BLOCKED" and r["budget"]["localRenderCalls"]==0 for r in p["rows"])'
