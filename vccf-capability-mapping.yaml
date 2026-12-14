@@ -1,0 +1,790 @@
+# VCCF capability mapping: v0.1 (48 candidate items) -> v0.2 (proposed)
+# VCCF 能力映射：v0.1 的 48 项候选能力 -> v0.2 提案
+#
+# Status: PROPOSAL from an independent review. Nothing here is a validated
+# result. Every "tier" is a falsifiable hypothesis (see VCCF-v0.2-proposed.md §4, §9).
+# 状态：独立审稿的修订提案，不是已验证结论。所有层级标记均为待证伪假设。
+#
+# Decision vocabulary / 决策词汇
+#   KEEP      construct retained with the same scope (may get a new ID)
+#   SPLIT     one v0.1 item contained several constructs; each goes to its own target
+#   MERGE     several v0.1 items measure one construct; folded into one target (facets may remain as subscales)
+#   MOVE      the item is valid but is not a system capability; relocated to another layer
+#             (mechanism, artifact attribute, outcome, non-functional requirement, generalization axis)
+#   REDEFINE  construct retained but its definition and/or metrics were wrong or under-specified
+#   REMOVE    construct dropped entirely (none in this proposal; see summary)
+#
+# Construct classes / 构念类别 (v0.2 layer model, VCCF-v0.2-proposed.md §3)
+#   capability   latent, repeatable disposition of a system-under-test (SUT) on a task family
+#   integrative  capability observable only in composition / end-to-end tasks (never scored atomically)
+#   mechanism    tool, library, model, workflow used to realize capabilities; reported, never scored as aesthetic ability
+#   attribute    property of an output artifact, rated by experts or oracles
+#   outcome      effect on an audience (comprehension, discovery, recall); requires human-subject measurement
+#   nfr          non-functional requirement applied as a test condition or gate (responsiveness, performance, accessibility)
+#   generalization  an axis along which every capability estimate is re-measured (held-out topic, language, model, ...)
+#
+# Necessity tiers (hypotheses) / 必要性层级（假设）
+#   F   foundational: hypothesized necessary for an adequate in-scope artifact under ANY pipeline architecture
+#   C   conditional: necessary only for some artifact types / media (declared applicability; N_A is never a FAIL)
+#   E   enhancing: may raise quality; contribution must be demonstrated by ablation, not assumed
+#   I   integrative: arises from coordination of other capabilities; composition/end-to-end tests only
+#   -   not applicable (non-capability layers)
+#
+# Test modes / 测试方式
+#   atomic_blackbox   SUT receives a narrow task; only final output is used
+#   atomic_elicited   SUT must emit an intermediate representation (concept, layout plan, diagnosis).
+#                     Changes the system under test (measurement reactivity); comparisons limited to
+#                     SUTs that expose an equivalent interface; never mixed with black-box results.
+#   composition       2-4 capabilities jointly exercised with interface checks
+#   end_to_end        natural-language brief -> finished artifact
+#   human_subjects    audience study (comprehension, discovery, recall)
+#   condition         applied as a variation axis or gate on other tests, not as a standalone score
+
+schema_version: 0.2.0-proposal
+source_spec: VCCF-v0.1-working-draft.md
+source_spec_version: 0.1.0-working-draft
+target_spec: VCCF-v0.2-proposed.md
+date: 2026-12-14
+review_report: VCCF-v0.1-independent-review.md
+
+summary:
+  v01_items: 48
+  decisions:
+    KEEP: 11
+    SPLIT: 6
+    MERGE: 12
+    MOVE: 8
+    REDEFINE: 11
+    REMOVE: 0
+  remove_note: >
+    No v0.1 item is deleted outright: each contained at least one measurable construct.
+    However 8 items lose system-capability status (7 MOVE items plus C6.6, whose metric is an audience outcome; C4.5 is MOVEd but stays a conditional capability) and several sub-metrics are removed
+    (see removed_metrics). Deleting nothing is not an endorsement of the v0.1 taxonomy:
+    only 11 of 48 items survive unchanged in scope (KEEP), and most of those receive new metric constraints.
+  v01_items_that_are_not_capabilities: [C3.1, C3.2, C4.6, C5.4, C5.6, C6.6, C8.1, C8.5]
+  v01_items_partly_not_capabilities: [C3.3, C6.4, C7.1]
+
+mapping:
+
+  # ---------------------------------------------------------------- C1 Visual perception
+  - old_id: C1.1
+    old_name: {en: Composition recognition, zh: 构图识别}
+    decision: MERGE
+    new_ids: [CAP-P2]
+    facet: P2.a composition / visual weight
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      "Visual centre" and "balance" have no ground truth independent of human judgement.
+      As a stand-alone capability it cannot be scored; as a facet of layout-structure
+      perception it can be scored against a consensus or measured-attention reference
+      (human importance annotations), with the reference's own reliability reported.
+      Perception only contributes to artifact quality inside a render-observe loop, hence tier E.
+    rationale_zh: 视觉重心/平衡无独立真值；并入版面结构感知，以人类注意/重要性标注为参照并报告参照信度。仅在闭环中起作用，故为增强层。
+    removed_metrics: ["定位误差 against a single 'visual centre' point"]
+
+  - old_id: C1.2
+    old_name: {en: Information hierarchy recognition, zh: 信息层级识别}
+    decision: MERGE
+    new_ids: [CAP-P2]
+    facet: P2.b hierarchy / importance ranking
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Measurable (rank correlation with human importance annotations), but not separable
+      from C1.1 in practice: both are judgements over the same layout structure. Kept as a
+      subscale until factor-analytic or generalizability data justify a separate capability.
+    rationale_zh: 可测（与人类重要性排序的相关），但与 C1.1 同属版面结构判断；作为子量表保留，待数据证明可分。
+
+  - old_id: C1.3
+    old_name: {en: Colour relation recognition, zh: 色彩关系识别}
+    decision: REDEFINE
+    new_ids: [CAP-P3]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      v0.1 mixed a computable quantity (contrast ratio, which any SUT with a colour-picker
+      tool solves exactly) with a judgement (semantic colour role, conflict). Redefined as
+      colour & contrast perception with two separately reported facets; the tool-permission
+      condition must be declared, otherwise the test measures tool access, not perception.
+    rationale_zh: 原条目混合可计算量（对比度）与语义判断；拆为两个子面向并声明是否允许取色工具，否则测到的是工具可用性。
+
+  - old_id: C1.4
+    old_name: {en: Typography recognition, zh: 字体排版识别}
+    decision: REDEFINE
+    new_ids: [CAP-P4]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Retained as typographic defect perception (tracking, leading, weight, rag, widows,
+      CJK line-breaking rules such as kinsoku). v0.1 had no generative typography capability
+      at all; that gap is filled by new CAP-D5, so this item is narrowed to perception.
+    rationale_zh: 收窄为排版缺陷感知（含中日韩禁则）；生成性排版设计由新增 CAP-D5 承担。
+
+  - old_id: C1.5
+    old_name: {en: Spatial geometry recognition, zh: 空间几何识别}
+    decision: MERGE
+    new_ids: [CAP-P2]
+    facet: P2.c spatial relations (2D/2.5D occlusion, relative position; perspective conditional)
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Spatial relations in explanatory scenes (boat under bridge, object behind object) are
+      judged on the same rendered layout as C1.1/C1.2. Coordinate error is an oracle-checkable
+      metric; perspective judgement is conditional on 3D/2.5D content.
+    rationale_zh: 与 C1.1/C1.2 同属渲染版面判断；坐标误差可由 oracle 校验；透视判断为条件项。
+
+  - old_id: C1.6
+    old_name: {en: Style and context recognition, zh: 风格与语境识别}
+    decision: SPLIT
+    new_ids: [CAP-P7, CAP-U3]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Two constructs: (a) identifying a visual language / genre (a judgement facet of
+      aesthetic evaluation, CAP-P7) and (b) modelling what an audience and context require
+      (CAP-U3, a planning capability that v0.1 lacked). "Reason correctness" is not an
+      objective metric; it becomes consensual expert assessment with reported reliability.
+    rationale_zh: 拆为风格识别（并入审美判断 P7）与受众/语境建模（新增 U3）；“理由正确性”改为专家共识评估并报告信度。
+
+  # ---------------------------------------------------------------- C2 Design reasoning
+  - old_id: C2.1
+    old_name: {en: Content semantic abstraction, zh: 内容语义抽象}
+    decision: SPLIT
+    new_ids: [CAP-U1, CAP-U2]
+    construct_class: capability
+    tier: F
+    test_mode: atomic_elicited
+    rationale: >
+      v0.1 merged data/content abstraction (what is true: entities, quantities, relations,
+      uncertainty) with task abstraction (what the viewer must do: compare, locate, infer a
+      cause), which Munzner's nested model and the Brehmer & Munzner task typology keep
+      distinct. Upstream errors here propagate to every later stage (nested-model argument),
+      which is why both are hypothesized foundational. Fact recall and fabrication rate stay
+      as metrics for CAP-U1.
+    rationale_zh: 内容抽象与任务抽象在嵌套模型中是两层；拆分。上游错误向下传播，故假设为基础能力。
+
+  - old_id: C2.2
+    old_name: {en: Visual encoding selection, zh: 视觉编码选择}
+    decision: KEEP
+    new_ids: [CAP-D1]
+    construct_class: capability
+    tier: F
+    test_mode: atomic_elicited
+    rationale: >
+      Well-grounded construct (graphical perception literature). The v0.1 metric
+      "predicted/actual task accuracy" is retained but must be measured with human subjects
+      or against an established effectiveness ranking for the specific task; a model's own
+      justification is not evidence.
+    rationale_zh: 构念有充分依据；“预测/实际任务准确率”必须由人类实验或既有有效性排序检验，不能以模型自述为证。
+
+  - old_id: C2.3
+    old_name: {en: Art style selection, zh: 艺术风格选择}
+    decision: REDEFINE
+    new_ids: [CAP-D3]
+    construct_class: capability
+    tier: E
+    tier_note: hypothesized F for the excellence tier (T4), E for adequacy
+    test_mode: atomic_elicited
+    rationale: >
+      "Selecting a style" from a menu is not art direction. Redefined as producing a coherent
+      visual-language specification (form vocabulary, palette roles, type system, motion
+      character, restraint) justified by audience and content. The v0.1 metric "style
+      distinctiveness" rewards difference rather than fit and is removed.
+    rationale_zh: 从菜单选风格不等于艺术指导；重定义为产出有受众与内容依据的视觉语言规格。删除奖励“差异”而非“适切”的风格区分度指标。
+    removed_metrics: ["风格区分度 (style distinctiveness)"]
+
+  - old_id: C2.4
+    old_name: {en: Composition planning, zh: 构图规划}
+    decision: KEEP
+    new_ids: [CAP-D4]
+    construct_class: capability
+    tier: F
+    test_mode: atomic_elicited
+    rationale: >
+      Valid construct. Its elicited probe must be scored twice: as a plan (expert review) and
+      after realization by a FIXED third-party realizer, otherwise plan quality is confounded
+      with the SUT's own implementation skill.
+    rationale_zh: 构念成立；须由固定第三方实现者实现后再评，否则规划质量与实现能力混杂。
+
+  - old_id: C2.5
+    old_name: {en: Visual metaphor creation, zh: 视觉隐喻创造}
+    decision: KEEP
+    new_ids: [CAP-D2, OUT-MISREAD]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_elicited
+    rationale: >
+      Retained, but the "misleading rate" must come from audience inference tests, and
+      originality from consensual expert assessment. Explicitly enhancing: many excellent
+      explanatory works use no metaphor (counter-example K-2 in the review).
+    rationale_zh: 保留；误导率须由受众推断测验得出，原创性由专家共识评估。许多优秀作品不使用隐喻，故为增强层。
+
+  - old_id: C2.6
+    old_name: {en: Visual narrative planning, zh: 视觉叙事规划}
+    decision: MERGE
+    new_ids: [CAP-D7]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_elicited
+    rationale: >
+      Narrative sequencing and the design side of dynamic causal expression (C6.4) are the
+      same decision: what is revealed in which order and why. Merged as sequencing & narrative
+      design; conditional on multi-step or temporal artifacts.
+    rationale_zh: 叙事揭示顺序与动态因果表达的设计面属同一决策；合并，适用于多步骤/时间性作品。
+
+  # ---------------------------------------------------------------- C3 Resources
+  - old_id: C3.1
+    old_name: {en: Library discovery and selection, zh: 技术库发现与选择}
+    decision: MOVE
+    new_ids: [MECH-1]
+    construct_class: mechanism
+    tier: "-"
+    test_mode: atomic_blackbox
+    rationale: >
+      Choosing a rendering technology is an engineering-planning skill, not a visual-creative
+      capability; scoring it as one makes systems with more dependencies look more capable.
+      Reported as a mechanism profile (appropriateness, hallucinated-dependency rate).
+      The v0.1 library maturity scale L0-L4 is retained only inside the mechanism layer.
+    rationale_zh: 技术选型是工程规划能力而非视觉创作能力；计为能力会奖励依赖数量。移入机制层报告。
+
+  - old_id: C3.2
+    old_name: {en: Accurate library invocation, zh: 技术库准确调用}
+    decision: MOVE
+    new_ids: [MECH-2]
+    construct_class: mechanism
+    tier: "-"
+    test_mode: atomic_blackbox
+    rationale: >
+      Version-pinned API proficiency (v0.1 Example A) is a mechanism measurement. The
+      capability it serves is tested medium-neutrally under CAP-R2/R3 ("library unspecified"
+      equivalence test in v0.1 becomes the primary test). A native SVG solution that meets
+      the same oracle must score identically.
+    rationale_zh: 指定版本的 API 熟练度属机制测量；能力本身由 R2/R3 以不指定库的等效测试衡量，原生实现达标应同分。
+
+  - old_id: C3.3
+    old_name: {en: Illustration and image use, zh: 插图与图像资源运用}
+    decision: SPLIT
+    new_ids: [CAP-S1, CAP-S2, CAP-S3, CAP-S5, OUT-COMP]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      The draft itself flags this as a parent item. Retrieval/selection, generation,
+      editing/harmonization and provenance are different skills with different oracles and
+      different rights risks. Whether illustration helps comprehension is an audience outcome
+      (OUT-COMP), not part of the capability. Conditional: excellent artifacts without any
+      illustration exist (review counter-example K-2).
+    rationale_zh: 草案已承认其为父项；获取/选择、生成、编辑融合、来源记录分别有不同 oracle 与权利风险。插图是否促进理解是受众结果。
+
+  - old_id: C3.4
+    old_name: {en: Font resource use, zh: 字体资源运用}
+    decision: REDEFINE
+    new_ids: [CAP-S4]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      Narrowed to font provisioning: glyph coverage for declared scripts, loading, fallback,
+      licence. Line-break correctness moves to realization (CAP-R1) and perception (CAP-P4);
+      typographic design moves to new CAP-D5. Conditional because system fonts can suffice.
+    rationale_zh: 收窄为字体供给（字形覆盖、加载、回退、许可）；断行正确性归实现与感知，排版设计归新增 D5。
+
+  - old_id: C3.5
+    old_name: {en: Graphic and material resource use, zh: 图形与材质资源运用}
+    decision: SPLIT
+    new_ids: [CAP-S1, CAP-S3, CAP-R2, CAP-R8]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      Bundles icons/textures (assets: S1/S3), paths (geometry: R2) and shaders (real-time
+      rendering: R8). These share nothing except being "resources" and have unrelated oracles.
+    rationale_zh: 图标/纹理（素材）、路径（几何）、着色器（实时渲染）仅因“资源”之名放在一起，oracle 完全不同；拆分。
+
+  - old_id: C3.6
+    old_name: {en: Asset adaptation and style unification, zh: 资源适配与风格统一}
+    decision: MERGE
+    new_ids: [CAP-S3, ATT-COHERENCE]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      Merged into asset editing & harmonization. The resulting stylistic unity of the whole
+      artifact is an attribute (ATT-COHERENCE) and must not be scored twice.
+    rationale_zh: 并入素材编辑与融合；整体风格统一是作品属性，不重复计分。
+
+  # ---------------------------------------------------------------- C4 Generative graphics
+  - old_id: C4.1
+    old_name: {en: Vector graphic construction, zh: 矢量图形构建}
+    decision: MERGE
+    new_ids: [CAP-R2]
+    construct_class: capability
+    tier: F
+    tier_note: F for the realization family as a whole (some 2D construction route is needed); the medium is free
+    test_mode: atomic_blackbox
+    rationale: >
+      C4.1 (vector construction) and C5.2 (SVG/Canvas implementation) have the same input
+      (geometric specification), the same output (rendered 2D geometry) and the same oracle
+      (contour/IoU/Hausdorff error, topology). The v0.1 attempt to separate "graphic structure"
+      from "implementation" has no operational difference at the probe level.
+    rationale_zh: 与 C5.2 输入、输出、oracle 完全相同；“图形结构”与“实现”在探针层面无可操作差异，合并为二维几何构建。
+
+  - old_id: C4.2
+    old_name: {en: Visual grammar composition, zh: 视觉语法组合}
+    decision: REDEFINE
+    new_ids: [CAP-R3]
+    construct_class: capability
+    tier: F
+    test_mode: atomic_blackbox
+    rationale: >
+      Redefined as semantic/data-to-graphic mapping correctness: every encoded quantity or
+      relation in the output matches the specification (scales, layers, legends). Oracle:
+      exported scene graph or pixel sampling checked against the data. Also absorbs the
+      data-mapping half of C5.5.
+    rationale_zh: 重定义为语义/数据到图形映射的正确性，以导出场景图或像素采样对照数据校验。
+
+  - old_id: C4.3
+    old_name: {en: Spatial scene construction, zh: 空间场景构建}
+    decision: REDEFINE
+    new_ids: [CAP-R7]
+    construct_class: capability
+    tier: C
+    tier_note: 2.5D layering/occlusion is common in explanatory scenes (v0.1 lantern-boat example) and is tested whenever a scene is present; true 3D is conditional on declared 3D scope
+    test_mode: atomic_blackbox
+    rationale: >
+      Split explicitly into 2.5D (layer order, occlusion, contact) and 3D. Oracle: declared
+      relation set checked from scene graph or multi-frame sampling.
+    rationale_zh: 明确区分 2.5D（层序、遮挡、接触）与 3D；以关系集合对照场景图或多帧采样检验。
+
+  - old_id: C4.4
+    old_name: {en: Parametric and generative graphics, zh: 参数化与生成图形}
+    decision: KEEP
+    new_ids: [CAP-R6]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: Constraint satisfaction across parameter sweeps and seed reproducibility are clean oracles. Conditional on generative content.
+    rationale_zh: 参数扫描约束满足与种子复现是清晰 oracle；适用于生成性内容。
+
+  - old_id: C4.5
+    old_name: {en: Material and lighting expression, zh: 材质与光影表达}
+    decision: MOVE
+    new_ids: [CAP-R9]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      Moved to the conditional realization tier. "Expert score" is not a construct
+      definition; the probe must specify the material/lighting model so the oracle checks
+      conformance, while overall beauty is rated once as an artifact attribute.
+    rationale_zh: 移入条件实现层；“专家评分”不是构念定义，探针须给出材质/光照模型以检验符合度，美感作为作品属性只评一次。
+
+  - old_id: C4.6
+    old_name: {en: Fine visual craft, zh: 精细视觉工艺}
+    decision: MOVE
+    new_ids: [ATT-CRAFT]
+    construct_class: attribute
+    tier: "-"
+    test_mode: end_to_end
+    rationale: >
+      Craft is a property of an artifact, not a separable disposition: it is the joint
+      result of realization precision (R*), defect detection (P5) and repair (I2). Keeping it
+      as a capability double-counts those. Measured as rubric attribute plus oracle defect density.
+    rationale_zh: 工艺是作品属性而非可分离能力，是实现精度、缺陷检测与修复的联合结果；保留为能力会重复计分。
+
+  # ---------------------------------------------------------------- C5 Implementation
+  - old_id: C5.1
+    old_name: {en: Complex HTML/CSS implementation, zh: 复杂 HTML/CSS 实现}
+    decision: REDEFINE
+    new_ids: [CAP-R1]
+    construct_class: capability
+    tier: F
+    test_mode: atomic_blackbox
+    rationale: >
+      Medium-neutral "layout & document realization from specification". This construct is
+      already measured by Design2Code-type benchmarks; VCCF should reuse or align with them
+      rather than rebuild (novelty issue P1-02). Fidelity is explicitly not creativity.
+    rationale_zh: 改为媒介中立的“按规格实现版面与文档”；该构念已有 Design2Code 类基准测量，应对齐复用而非重建。
+
+  - old_id: C5.2
+    old_name: {en: SVG/Canvas 2D implementation, zh: SVG/Canvas 二维实现}
+    decision: MERGE
+    new_ids: [CAP-R2]
+    construct_class: capability
+    tier: F
+    test_mode: atomic_blackbox
+    rationale: Same probe, output and oracle as C4.1 (see C4.1).
+    rationale_zh: 与 C4.1 探针、输出、oracle 相同。
+
+  - old_id: C5.3
+    old_name: {en: WebGL/GPU advanced implementation, zh: WebGL/GPU 高级实现}
+    decision: REDEFINE
+    new_ids: [CAP-R8]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      Redefined medium-neutrally as real-time rendering (frame-time budget, visual
+      correctness under animation). The draft already notes it is conditional; v0.2 makes
+      the applicability declaration mandatory and forbids counting it toward any general score.
+    rationale_zh: 改为媒介中立的实时渲染；强制声明适用性，不计入任何通用总分。
+
+  - old_id: C5.4
+    old_name: {en: Responsive layout, zh: 响应式布局}
+    decision: MOVE
+    new_ids: [NFR-1]
+    construct_class: nfr
+    tier: "-"
+    test_mode: condition
+    rationale: >
+      Robustness across viewport, text length, zoom and orientation is a condition under
+      which every realization test is re-run, not a capability with its own content. Maps
+      partly to WCAG 2.2 reflow/resize criteria.
+    rationale_zh: 跨视口、文本长度、缩放的鲁棒性是所有实现测试的变化条件，而非独立能力。
+
+  - old_id: C5.5
+    old_name: {en: Data and state binding, zh: 数据与状态绑定}
+    decision: MERGE
+    new_ids: [CAP-R4, CAP-R3]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: >
+      State binding merges with operation & feedback (C6.5) into state & behavior
+      realization, whose oracle is exhaustive or sampled state-space enumeration (the v0.1
+      31-state and 30-combination examples). Static data mapping goes to CAP-R3.
+    rationale_zh: 状态绑定与操作反馈合并为状态与行为实现，以状态空间穷举/抽样为 oracle；静态数据映射归 R3。
+
+  - old_id: C5.6
+    old_name: {en: Performance and compatibility, zh: 性能与兼容性}
+    decision: MOVE
+    new_ids: [NFR-2]
+    construct_class: nfr
+    tier: "-"
+    test_mode: condition
+    rationale: A non-functional requirement applied as gate and reported metric (load, p95 input latency, frame time, error rate) over a pinned device/browser matrix.
+    rationale_zh: 非功能需求，作为门槛与报告指标在固定设备/浏览器矩阵上测量。
+
+  # ---------------------------------------------------------------- C6 Motion & interaction
+  - old_id: C6.1
+    old_name: {en: Timeline and keyframes, zh: 时间轴与关键帧}
+    decision: MERGE
+    new_ids: [CAP-R5]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: Timeline correctness and trajectory correctness are both checked by time-sampled state oracles on the same specification; merged as temporal realization.
+    rationale_zh: 时序与轨迹均以同一规格的时间采样状态 oracle 检验；合并为时间性实现。
+
+  - old_id: C6.2
+    old_name: {en: Motion trajectory and spatial relation, zh: 运动轨迹与空间关系}
+    decision: MERGE
+    new_ids: [CAP-R5]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: See C6.1. Unintended interpenetration is also a spatial-relation check shared with CAP-R7.
+    rationale_zh: 同 C6.1；非预期穿透与 R7 共用空间关系检查。
+
+  - old_id: C6.3
+    old_name: {en: Motion pacing and transitions, zh: 动效节奏与过渡}
+    decision: REDEFINE
+    new_ids: [CAP-D9, ATT-MOTION]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_elicited
+    rationale: >
+      Redefined as motion design: choosing motion whose structure corresponds to the
+      conveyed change and is perceptible (congruence and apprehension principles from
+      Tversky et al.). Perceived smoothness is an artifact attribute; abrupt jumps remain an
+      oracle defect, but "more easing" must never score as "better".
+    rationale_zh: 改为动效设计——选择与所传达变化对应且可被感知的运动（一致性与可理解性原则）；流畅度为作品属性，不以缓动多寡计分。
+
+  - old_id: C6.4
+    old_name: {en: Dynamic causal expression, zh: 动态因果表达}
+    decision: SPLIT
+    new_ids: [CAP-D7, CAP-R4, CAP-R5, OUT-COMP]
+    construct_class: capability
+    tier: C
+    test_mode: composition
+    rationale: >
+      Three constructs: sequencing design (D7), consistency of the realized event/state graph
+      with the declared causal model (oracle in R4/R5), and audience comprehension (outcome).
+      v0.1's "user understanding" metric is an outcome and cannot certify a system capability alone.
+    rationale_zh: 包含顺序设计、实现事件图与因果模型一致性、受众理解三个构念；“用户理解”是结果指标。
+
+  - old_id: C6.5
+    old_name: {en: Operation and feedback, zh: 操作与反馈}
+    decision: MERGE
+    new_ids: [CAP-R4, NFR-3]
+    construct_class: capability
+    tier: C
+    test_mode: atomic_blackbox
+    rationale: Merged with state binding (C5.5). Keyboard/touch/reduced-motion support is evaluated under accessibility NFR-3.
+    rationale_zh: 与 C5.5 合并；键盘/触摸/减少动效归无障碍 NFR-3。
+
+  - old_id: C6.6
+    old_name: {en: Interactive discovery and exploration, zh: 交互发现与探索}
+    decision: SPLIT
+    new_ids: [CAP-D8, OUT-DISCOVERY]
+    construct_class: outcome
+    tier: C
+    test_mode: human_subjects
+    rationale: >
+      "Unprompted discovery rate" and "transfer task performance" are properties of the
+      audience, not the SUT. The system capability is explorable/interaction design
+      (choice of manipulable parameters, ranges, feedback that exposes invariants: CAP-D8);
+      discovery is the outcome that validates it.
+    rationale_zh: 无提示发现率与迁移表现属于受众而非系统；系统能力是可探索交互设计（D8），发现率是其效度验证结果。
+
+  # ---------------------------------------------------------------- C7 Critique & repair
+  - old_id: C7.1
+    old_name: {en: Actual render observation, zh: 实际渲染观察}
+    decision: REDEFINE
+    new_ids: [CAP-P1, MECH-3]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      v0.1 conflated access to a renderer/screenshot tool (availability: MECH-3) with the
+      capability of selecting and capturing the states that matter (initial, final, boundary,
+      error, intermediate animation frames). Only the latter is scored.
+    rationale_zh: 原条目混淆截图/渲染工具可用性（机制）与选择并捕获关键状态的能力；只对后者计分。
+
+  - old_id: C7.2
+    old_name: {en: Objective defect detection, zh: 客观缺陷检测}
+    decision: KEEP
+    new_ids: [CAP-P5]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Valid and cleanly measurable (precision/recall/F1). Injected defects alone have low
+      ecological validity; the item bank must also include naturally occurring defects
+      harvested from real SUT outputs and annotated by two independent raters.
+    rationale_zh: 构念成立且可测；仅用注入缺陷生态效度低，题库须包含从真实输出采集并双人标注的自然缺陷。
+
+  - old_id: C7.3
+    old_name: {en: Subjective aesthetic judgement, zh: 主观审美质量判断}
+    decision: KEEP
+    new_ids: [CAP-P7]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Kept, with an explicit ceiling: agreement with the expert panel can only be interpreted
+      relative to inter-expert agreement on the same pairs. A judge sharing a model family
+      with the generator must be evaluated for self-preference before use in any loop.
+    rationale_zh: 保留，但与专家一致性只能相对于专家间一致性上限解释；与生成器同族的评审须先检验自我偏好。
+
+  - old_id: C7.4
+    old_name: {en: Originality and templating judgement, zh: 原创性与模板化判断}
+    decision: KEEP
+    new_ids: [CAP-P8, ATT-ORIGINALITY]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: >
+      Kept. "Templating" additionally gets a system-level computable indicator: structural
+      near-duplication across a system's outputs for different briefs (ATT-ORIGINALITY report).
+    rationale_zh: 保留；另以系统多任务输出的结构近重复度作为可计算的模板化指标。
+
+  - old_id: C7.5
+    old_name: {en: Defect root-cause localization, zh: 缺陷根因定位}
+    decision: KEEP
+    new_ids: [CAP-I1]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_elicited
+    rationale: Requires access to the artifact source or specification; therefore elicited/white-box and not comparable with opaque SUTs or human professionals.
+    rationale_zh: 需要访问源码或规格，属白盒/引出式测试，不与黑盒系统或人类作品直接比较。
+
+  - old_id: C7.6
+    old_name: {en: Targeted repair and regression, zh: 定向修复及回归}
+    decision: KEEP
+    new_ids: [CAP-I2]
+    construct_class: capability
+    tier: E
+    test_mode: atomic_blackbox
+    rationale: Repair rate, new-defect rate and fact preservation are clean metrics. Regression must be checked over the full declared state space, not only the repaired state.
+    rationale_zh: 修复率、新缺陷率、事实保持是清晰指标；回归须覆盖全部声明状态空间。
+
+  # ---------------------------------------------------------------- C8 Orchestration
+  - old_id: C8.1
+    old_name: {en: Global art-direction consistency, zh: 全局艺术指导一致性}
+    decision: MOVE
+    new_ids: [ATT-COHERENCE, INT-1]
+    construct_class: attribute
+    tier: I
+    test_mode: end_to_end
+    rationale: >
+      Consistency is an artifact attribute (rated once in the rubric). The underlying system
+      ability, maintaining a declared visual language across components and revisions, is
+      integrative (INT-1) and observable only in multi-part tasks.
+    rationale_zh: 一致性是作品属性（量表中只评一次）；跨组件与修订保持视觉语言的系统能力为综合能力 INT-1。
+
+  - old_id: C8.2
+    old_name: {en: Complex task decomposition, zh: 复杂任务分解}
+    decision: REDEFINE
+    new_ids: [INT-2]
+    construct_class: integrative
+    tier: I
+    test_mode: end_to_end
+    rationale: >
+      Decomposition is a process, observable only through traces. For opaque SUTs and human
+      professionals it cannot be measured; it is therefore reported as a diagnostic for
+      white-box SUTs and never enters cross-system comparison.
+    rationale_zh: 分解是过程，只能通过轨迹观察；黑盒系统与人类无法测量，仅作白盒诊断，不进入跨系统比较。
+
+  - old_id: C8.3
+    old_name: {en: Multimodal expression coordination, zh: 多模态表达协调}
+    decision: KEEP
+    new_ids: [INT-3]
+    construct_class: integrative
+    tier: C
+    test_mode: composition
+    rationale: Kept as conditional integrative capability (text-image-sound-interaction synchronization).
+    rationale_zh: 保留为条件性综合能力。
+
+  - old_id: C8.4
+    old_name: {en: Constraint and quality trade-off, zh: 约束与质量取舍}
+    decision: MERGE
+    new_ids: [INT-4]
+    construct_class: integrative
+    tier: I
+    test_mode: end_to_end
+    rationale: >
+      Merged with the restraint/reduction judgement missing from v0.1 (what to omit) into
+      constraint & trade-off management; reported as hard-constraint pass rate and
+      quality-cost frontier position.
+    rationale_zh: 与 v0.1 缺失的“克制/删减”判断合并为约束与取舍管理；以硬约束通过率与质量-成本前沿报告。
+
+  - old_id: C8.5
+    old_name: {en: Cross-topic creative transfer, zh: 跨主题创作迁移}
+    decision: MOVE
+    new_ids: [GEN-AXES]
+    construct_class: generalization
+    tier: "-"
+    test_mode: condition
+    rationale: >
+      Transfer is not one capability: it is the held-out re-measurement of every capability
+      along declared axes (topic, language/script, audience, style, host model). Treating it
+      as an item lets a system "pass transfer" while failing transfer of specific capabilities.
+    rationale_zh: 迁移不是单项能力，而是所有能力沿主题、语言、受众、风格、宿主模型等轴的保留集再测量。
+
+  - old_id: C8.6
+    old_name: {en: Multi-round creative iteration, zh: 多轮创作迭代}
+    decision: KEEP
+    new_ids: [INT-5]
+    construct_class: integrative
+    tier: I
+    test_mode: end_to_end
+    rationale: >
+      Kept. Quality gain per round must be compared against a re-generation control with the
+      same budget, otherwise apparent improvement can be regression to the mean or extra
+      sampling rather than iteration.
+    rationale_zh: 保留；每轮提升须与同预算的重新生成对照比较，否则可能只是均值回归或额外采样。
+
+# ------------------------------------------------------------------------- v0.2 targets
+# Every target listed above, with its origin. New items (origin: new) answer review gaps.
+targets:
+  capabilities:
+    CAP-U1: {name: Content abstraction, tier: F, origin: [C2.1]}
+    CAP-U2: {name: Task abstraction, tier: F, origin: [C2.1]}
+    CAP-U3: {name: Audience and context modelling, tier: F, origin: [C1.6, new]}
+    CAP-U4: {name: Requirement and ambiguity elicitation, tier: E, origin: [new]}
+    CAP-D1: {name: Visual encoding selection, tier: F, origin: [C2.2]}
+    CAP-D2: {name: Visual metaphor and concept generation, tier: E, origin: [C2.5]}
+    CAP-D3: {name: Art-direction concept, tier: E, tier_note: F for excellence tier, origin: [C2.3]}
+    CAP-D4: {name: Composition and hierarchy planning, tier: F, origin: [C2.4]}
+    CAP-D5: {name: Typographic design, tier: F, origin: [new]}
+    CAP-D6: {name: Colour-system design, tier: F, origin: [new]}
+    CAP-D7: {name: Sequencing and narrative design, tier: C, origin: [C2.6, C6.4]}
+    CAP-D8: {name: Interaction and explorable design, tier: C, origin: [C6.6]}
+    CAP-D9: {name: Motion design, tier: C, origin: [C6.3]}
+    CAP-R1: {name: Layout and document realization, tier: F, origin: [C5.1]}
+    CAP-R2: {name: 2D geometric construction, tier: F, origin: [C4.1, C5.2, C3.5]}
+    CAP-R3: {name: Semantic/data-to-graphic mapping, tier: F, origin: [C4.2, C5.5]}
+    CAP-R4: {name: State and behaviour realization, tier: C, origin: [C5.5, C6.5, C6.4]}
+    CAP-R5: {name: Temporal realization, tier: C, origin: [C6.1, C6.2, C6.4]}
+    CAP-R6: {name: Procedural/generative graphics, tier: C, origin: [C4.4]}
+    CAP-R7: {name: Spatial scene construction (2.5D / 3D), tier: C, origin: [C4.3]}
+    CAP-R8: {name: Real-time rendering, tier: C, origin: [C5.3, C3.5]}
+    CAP-R9: {name: Material and lighting rendering, tier: C, origin: [C4.5]}
+    CAP-S1: {name: Asset retrieval and selection, tier: C, origin: [C3.3, C3.5]}
+    CAP-S2: {name: Asset generation, tier: C, origin: [C3.3]}
+    CAP-S3: {name: Asset editing and harmonization, tier: C, origin: [C3.3, C3.5, C3.6]}
+    CAP-S4: {name: Font provisioning and script coverage, tier: C, origin: [C3.4]}
+    CAP-S5: {name: Provenance and rights management, tier: C, tier_note: mandatory gate whenever any external asset is used, origin: [C3.3, new]}
+    CAP-P1: {name: Render-state coverage, tier: E, origin: [C7.1]}
+    CAP-P2: {name: Layout-structure perception, tier: E, origin: [C1.1, C1.2, C1.5]}
+    CAP-P3: {name: Colour and contrast perception, tier: E, origin: [C1.3]}
+    CAP-P4: {name: Typographic defect perception, tier: E, origin: [C1.4]}
+    CAP-P5: {name: Objective defect detection, tier: E, origin: [C7.2]}
+    CAP-P6: {name: Visual-semantic integrity checking, tier: E, origin: [new]}
+    CAP-P7: {name: Aesthetic quality judgement, tier: E, origin: [C7.3, C1.6]}
+    CAP-P8: {name: Originality and templating judgement, tier: E, origin: [C7.4]}
+    CAP-P9: {name: Self-assessment calibration, tier: E, origin: [new]}
+    CAP-I1: {name: Root-cause localization, tier: E, origin: [C7.5]}
+    CAP-I2: {name: Targeted repair without regression, tier: E, origin: [C7.6]}
+  integrative:
+    INT-1: {name: Visual-language coherence maintenance, origin: [C8.1]}
+    INT-2: {name: Task decomposition and integration (white-box diagnostic only), origin: [C8.2]}
+    INT-3: {name: Multimodal coordination, tier: C, origin: [C8.3]}
+    INT-4: {name: Constraint, restraint and trade-off management, origin: [C8.4, new]}
+    INT-5: {name: Feedback-driven iteration, origin: [C8.6]}
+  mechanisms:
+    MECH-1: {name: Technology selection, origin: [C3.1]}
+    MECH-2: {name: Library/API proficiency (version-pinned, L0-L4), origin: [C3.2]}
+    MECH-3: {name: Render/observation tool availability, origin: [C7.1]}
+  nfr:
+    NFR-1: {name: Adaptivity (viewport, text length, zoom, orientation), origin: [C5.4]}
+    NFR-2: {name: Performance and compatibility, origin: [C5.6]}
+    NFR-3: {name: Accessibility (applicable WCAG 2.2 criteria), origin: [C6.5, new]}
+  attributes:
+    ATT-COHERENCE: {origin: [C8.1, C3.6]}
+    ATT-CRAFT: {origin: [C4.6]}
+    ATT-MOTION: {origin: [C6.3]}
+    ATT-ORIGINALITY: {origin: [C7.4, rubric]}
+    ATT-COMPOSITION: {origin: [rubric]}
+    ATT-TYPE-COLOUR: {origin: [rubric]}
+    ATT-INTERACTION: {origin: [rubric]}
+    ATT-FIT: {origin: [rubric]}
+  outcomes:
+    OUT-COMP: {name: Comprehension and inference accuracy, origin: [C3.3, C6.4]}
+    OUT-DISCOVERY: {name: Unprompted discovery and transfer, origin: [C6.6]}
+    OUT-RECALL: {name: Delayed recall (optional), origin: [rubric 7.2]}
+    OUT-MISREAD: {name: Misinterpretation rate, origin: [rubric 7.2, C2.5]}
+  generalization:
+    GEN-AXES: {axes: [topic_domain, language_script, audience, style_brief, host_model, device], origin: [C8.5]}
+
+new_items_rationale:
+  CAP-U3: v0.1 had audience fit only as a metric of C2.3; audience modelling is an upstream decision whose errors propagate (open issue 1 in v0.1 §13).
+  CAP-U4: Briefs are routinely under-specified; detecting and resolving ambiguity before committing is a distinct, testable behaviour (ambiguous-brief probes with a known missing fact).
+  CAP-D5: v0.1 measured typography only as perception (C1.4) and font supply (C3.4); typographic design (hierarchy, measure, rhythm, CJK setting) was missing.
+  CAP-D6: v0.1 measured colour only as perception (C1.3); designing a palette with semantic roles and contrast constraints was missing.
+  CAP-P6: Hard gate "misleading visual encoding" had no capability to detect it; checking that the picture asserts nothing false (e.g. ordering arrows between unordered items) is distinct from geometric defect detection.
+  CAP-P9: Self-certification risk. A system that cannot predict its own failures will over-report. Calibration (Brier score of predicted vs actual gate pass) is measurable.
+  CAP-S5: v0.1 required provenance evidence but had no capability for it.
+  NFR-3: Accessibility appeared only as a hard gate; it needs explicit test conditions.
+  INT-4: Restraint (what to omit) was absent; complexity bias in raters makes it essential to measure.
+
+dependencies:
+  # A -> B means B's measurement presupposes a minimum level of A ("shared precondition").
+  # This is a measurement-design dependency, NOT a claim of statistical independence elsewhere.
+  - {from: CAP-U1, to: [CAP-D1, CAP-D7, CAP-R3, CAP-P6]}
+  - {from: CAP-U2, to: [CAP-D1, CAP-D8]}
+  - {from: CAP-U3, to: [CAP-D3, CAP-D5, CAP-D6]}
+  - {from: CAP-P1, to: [CAP-P2, CAP-P3, CAP-P4, CAP-P5, CAP-P6, CAP-P7]}
+  - {from: CAP-P5, to: [CAP-I1]}
+  - {from: CAP-I1, to: [CAP-I2]}
+  - {from: [CAP-R1, CAP-R2, CAP-R3], to: [CAP-R4, CAP-R5]}
+  - {from: [CAP-P5, CAP-I2], to: [INT-5]}
+  - {from: CAP-D3, to: [INT-1]}
