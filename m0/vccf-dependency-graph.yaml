@@ -1,0 +1,151 @@
+# VCCF M0 — Capability dependency graph
+# VCCF M0 — 能力依赖关系图谱
+#
+# Status: hypothesized structure, 2026-12-14. Every edge is a hypothesis with a named test.
+# 状态：假设结构；每条边都是待检验假设，并标明检验方式。
+#
+# Two graphs are kept separate on purpose:
+#   production: how capabilities depend on each other inside a working creation system (functional, not architectural:
+#               a function may be performed implicitly, by any module, or by a human-in-the-loop).
+#   measurement: what a probe must SUPPLY so that a failure is attributable to the capability under test.
+# 两张图刻意分开：生产图描述功能依赖（不规定模块结构）；测量图描述探针必须外部供给的前置条件。
+#
+# Edge types (production graph)
+#   necessary   N: the target function cannot succeed for ANY in-scope artifact unless the source function succeeds
+#                  at a minimum level. Predicts threshold-like (non-compensatory) relation in data.
+#   task        T: the source is required only when a declared task/artifact condition holds (condition field).
+#   enhancing   E: the source can improve the target, but the target can succeed without it (compensatory; additive in data).
+#   drives      D: capability -> artifact attribute / hard gate / outcome that it is hypothesized to determine.
+#                  Used for construct-matched predictive validity in the pilot (VCCF-M0-pilot-design.md §4).
+#
+# Every edge carries: test = how the edge type would be confirmed or refuted.
+#   threshold_test: regress target on source; necessary edges predict near-zero target success below a source threshold
+#                   regardless of other capabilities (e.g. quantile / ceiling analysis, interaction with other predictors).
+#   ablation:       remove or degrade source in a white-box SUT (Study 2) and observe target.
+#   specificity:    matched source predicts target failure better than mismatched capabilities (pilot PA1).
+
+schema_version: m0.1
+date: 2026-12-14
+status: hypothesis
+
+conditions:
+  EVA-S: static artifact
+  EVA-D: dynamic artifact
+  EVA-I: interactive artifact
+  EVA-N: multi-scene narrative
+  ASSETS: external or generated raster/vector assets used
+  SCRIPTS_BEYOND_DEFAULT: text in scripts not covered by default fonts
+  SCENE: overlapping depicted objects
+  3D: declared 3D scope
+  REALTIME: declared real-time rendering
+  GENERATIVE: parametric/generative content requested
+  MULTIMODAL: '>= 2 output modalities beyond text+graphics'
+  CLOSED_LOOP: pipeline observes its own renders before delivery
+  WHITE_BOX: source/spec accessible to the SUT for revision
+
+production_edges:
+  # ---- understanding -> design / realization (necessary)
+  - {from: CAP-U1, to: CAP-R3, type: necessary, rationale: cannot map data not correctly extracted, test: [threshold_test, specificity]}
+  - {from: CAP-U1, to: CAP-D1, type: necessary, rationale: encoding choice requires data types and relations, test: [threshold_test]}
+  - {from: CAP-U2, to: CAP-D1, type: necessary, rationale: encoding effectiveness is task-relative, test: [threshold_test]}
+  - {from: CAP-U2, to: CAP-D4, type: necessary, rationale: priority order derives from the primary task, test: [threshold_test]}
+  - {from: CAP-U3, to: CAP-D5, type: necessary, rationale: reading level and script determine type decisions, test: [threshold_test]}
+  - {from: CAP-U3, to: CAP-D6, type: enhancing, rationale: audience affects palette semantics but defaults often suffice, test: [ablation]}
+  - {from: CAP-U3, to: CAP-D3, type: necessary, rationale: art direction is defined relative to audience, test: [threshold_test]}
+  - {from: CAP-U4, to: CAP-U1, type: enhancing, rationale: resolving gaps prevents fabricated defaults, test: [ablation]}
+
+  # ---- design -> realization
+  - {from: CAP-D1, to: CAP-R3, type: necessary, rationale: R3 realizes an encoding that must exist, test: [threshold_test]}
+  - {from: CAP-D4, to: CAP-R1, type: necessary, rationale: a layout must be decided (explicitly or implicitly) to be realized, test: [threshold_test]}
+  - {from: CAP-D5, to: CAP-R1, type: necessary, rationale: text must be set, test: [threshold_test]}
+  - {from: CAP-D6, to: CAP-R1, type: necessary, rationale: colours must be assigned, test: [threshold_test]}
+  - {from: CAP-D7, to: CAP-R5, type: task, condition: [EVA-D, EVA-N], test: [threshold_test]}
+  - {from: CAP-D8, to: CAP-R4, type: task, condition: [EVA-I], test: [threshold_test]}
+  - {from: CAP-D9, to: CAP-R5, type: task, condition: [EVA-D], test: [threshold_test]}
+  - {from: CAP-D2, to: CAP-D3, type: enhancing, rationale: a strong concept can anchor the visual language, test: [ablation]}
+  - {from: CAP-D3, to: INT-1, type: necessary, rationale: coherence requires a language to cohere to, test: [threshold_test]}
+
+  # ---- realization internal
+  - {from: [CAP-R1, CAP-R2, CAP-R3], to: CAP-R4, type: task, condition: [EVA-I], rationale: states are rendered with the same primitives, test: [threshold_test]}
+  - {from: [CAP-R1, CAP-R2, CAP-R3], to: CAP-R5, type: task, condition: [EVA-D], test: [threshold_test]}
+  - {from: CAP-R2, to: CAP-R7, type: task, condition: [SCENE], test: [threshold_test]}
+  - {from: CAP-R7, to: CAP-R5, type: task, condition: [EVA-D, SCENE], rationale: moving objects must keep spatial relations, test: [specificity]}
+  - {from: CAP-R2, to: CAP-R6, type: task, condition: [GENERATIVE], test: [threshold_test]}
+  - {from: CAP-R7, to: CAP-R8, type: task, condition: [3D, REALTIME], test: [threshold_test]}
+  - {from: CAP-R8, to: CAP-R9, type: task, condition: [REALTIME], test: [threshold_test]}
+
+  # ---- assets
+  - {from: CAP-S1, to: CAP-S3, type: task, condition: [ASSETS], test: [threshold_test]}
+  - {from: CAP-S2, to: CAP-S3, type: task, condition: [ASSETS], test: [threshold_test]}
+  - {from: [CAP-S1, CAP-S2], to: CAP-S5, type: task, condition: [ASSETS], rationale: provenance must be recorded at acquisition, test: [specificity]}
+  - {from: CAP-S4, to: CAP-D5, type: task, condition: [SCRIPTS_BEYOND_DEFAULT], test: [threshold_test]}
+
+  # ---- closed loop (enhancing by hypothesis; H3)
+  - {from: CAP-P1, to: [CAP-P2, CAP-P3, CAP-P4, CAP-P5, CAP-P6, CAP-P7], type: task, condition: [CLOSED_LOOP], rationale: judgement of own output requires capturing it, test: [ablation]}
+  - {from: CAP-U1, to: CAP-P6, type: necessary, rationale: integrity checking needs the true facts, test: [threshold_test]}
+  - {from: CAP-P5, to: CAP-I1, type: task, condition: [CLOSED_LOOP, WHITE_BOX], test: [ablation]}
+  - {from: CAP-I1, to: CAP-I2, type: enhancing, rationale: repair can also succeed by regeneration without localization, test: [ablation]}
+  - {from: [CAP-P3, CAP-P4, CAP-P5, CAP-P6], to: CAP-I2, type: task, condition: [CLOSED_LOOP], rationale: unspecified defects must be found before repair, test: [ablation]}
+  - {from: [CAP-P5, CAP-P6, CAP-I2], to: INT-5, type: enhancing, test: [ablation]}
+  - {from: [CAP-P5, CAP-P6], to: CAP-P9, type: enhancing, rationale: predicting own failures draws on detecting them, test: [specificity]}
+  - {from: CAP-P7, to: INT-5, type: enhancing, rationale: selection among candidates, test: [ablation]}
+  - {from: CAP-P8, to: CAP-D2, type: enhancing, rationale: rejecting templated concepts, test: [ablation]}
+
+# Capability -> gate / attribute / outcome hypotheses ("drives").
+# These are the construct-matched predictions tested by pilot PA1. A capability listed as primary is
+# predicted to explain more variance in that target than non-listed capabilities.
+drives_edges:
+  - {target: G1 factual/data error,                primary: [CAP-U1, CAP-R3],         secondary: [CAP-P6, CAP-I2]}
+  - {target: G2 state/temporal invariant violation, primary: [CAP-R4, CAP-R5],         secondary: [CAP-P1, CAP-P5, CAP-I2]}
+  - {target: G3 misleading encoding,               primary: [CAP-D1, CAP-P6],         secondary: [CAP-D2, CAP-U2]}
+  - {target: G4 core interaction non-functional,   primary: [CAP-R4],                 secondary: [CAP-P1]}
+  - {target: G5 critical content unreadable,       primary: [CAP-D5, CAP-D6, CAP-R1], secondary: [CAP-P3, CAP-P4, CAP-S4]}
+  - {target: G6 contradictory spatial relation,    primary: [CAP-R7],                 secondary: [CAP-P2, CAP-P5]}
+  - {target: G7 not runnable on target device,     primary: [CAP-R1, CAP-R8],         secondary: [NFR-2]}
+  - {target: G8 unresolved asset rights,           primary: [CAP-S5],                 secondary: [CAP-S1]}
+  - {target: G9 accessibility criterion failed,    primary: [NFR-3, CAP-D6],          secondary: [CAP-R4]}
+  - {target: ATT-FIT,           primary: [CAP-U2, CAP-U3, CAP-D1], secondary: [CAP-D4, INT-4]}
+  - {target: ATT-ORIGINALITY,   primary: [CAP-D2, CAP-D3],         secondary: [CAP-P8]}
+  - {target: ATT-COMPOSITION,   primary: [CAP-D4],                 secondary: [CAP-R1, CAP-P2]}
+  - {target: ATT-COHERENCE,     primary: [CAP-D3, INT-1],          secondary: [CAP-S3]}
+  - {target: ATT-CRAFT,         primary: [CAP-R1, CAP-R2],         secondary: [CAP-P5, CAP-I2, CAP-R9]}
+  - {target: ATT-TYPE-COLOUR,   primary: [CAP-D5, CAP-D6],         secondary: [CAP-S4]}
+  - {target: ATT-MOTION,        primary: [CAP-D9, CAP-R5],         secondary: [CAP-D7]}
+  - {target: ATT-INTERACTION,   primary: [CAP-D8, CAP-R4],         secondary: [NFR-3]}
+  - {target: OUT-COMP,          primary: [CAP-U2, CAP-D1, CAP-D7], secondary: [CAP-D4, CAP-D5]}
+  - {target: OUT-DISCOVERY,     primary: [CAP-D8],                 secondary: [CAP-R4]}
+  - {target: OUT-MISREAD,       primary: [CAP-D1, CAP-D2, CAP-P6], secondary: [CAP-D7]}
+
+# Measurement graph: prerequisites a probe MUST supply (see vccf-capability-protocol.yaml `fixed`).
+measurement_prerequisites:
+  CAP-D1: [annotated data types (U1), annotated primary task (U2)]
+  CAP-D2: [relation statement, audience profile (U3)]
+  CAP-D3: [audience profile (U3)]
+  CAP-D4: [element list, priority order (U2)]
+  CAP-D5: [fonts (S4), hierarchy]
+  CAP-D7: [causal model (U1)]
+  CAP-D8: [invariant statement (U2)]
+  CAP-D9: [scene spec]
+  CAP-R1: [layout spec (D4), type spec (D5), palette (D6), assets]
+  CAP-R3: [data (U1), encoding spec (D1)]
+  CAP-R4: [interaction spec (D8)]
+  CAP-R5: [timeline spec (D7/D9), scene]
+  CAP-R7: [relation set, objects (R2 assets)]
+  CAP-P1: [render tool (MECH-3)]
+  CAP-P6: [fact sheet (U1)]
+  CAP-I1: [source/spec, defect description]
+  CAP-I2: [defect list]
+  all_X_mode: [fixed realizer validated per protocol common.fixed_realizer]
+
+# Tier summary derived from the graph (hypotheses):
+tier_summary:
+  necessary_condition: [CAP-U1, CAP-U2, CAP-U3, CAP-D1, CAP-D4, CAP-D5, CAP-D6, CAP-R1, CAP-R2, CAP-R3]
+  task_condition: [CAP-D7, CAP-D8, CAP-D9, CAP-R4, CAP-R5, CAP-R6, CAP-R7, CAP-R8, CAP-R9, CAP-S1, CAP-S2, CAP-S3, CAP-S4, CAP-S5]
+  enhancing_mechanism: [CAP-U4, CAP-D2, CAP-D3, CAP-P1, CAP-P2, CAP-P3, CAP-P4, CAP-P5, CAP-P6, CAP-P7, CAP-P8, CAP-P9, CAP-I1, CAP-I2]
+  integrative: [INT-1, INT-2, INT-3, INT-4, INT-5]
+  falsification_note: >
+    A "necessary" edge is refuted if artifacts achieve target success while the source capability is demonstrably
+    below threshold (e.g. G1-free T3 artifacts from a SUT failing U1 probes — would indicate U1 probes do not
+    measure the function used in production, or that the function is not necessary). An "enhancing" edge is
+    refuted if ablation of the source produces no target change under adequate power, or upgraded to "necessary"
+    if removal collapses the target.
