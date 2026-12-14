@@ -1,0 +1,124 @@
+{
+  "scope": "fixture-only independent recomputation; no full capability score",
+  "productCommit": "451afe1bc5e9c7b49bf7f53efc54313b416349db",
+  "browser": "159.0.8154.58",
+  "files": 40,
+  "checks": [
+    {
+      "id": "brief-320-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "brief-768-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "brief-1440-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "explorer-320-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "explorer-768-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "explorer-1440-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "step-story-320-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "step-story-768-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "step-story-1440-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "timeline-320-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "timeline-768-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "timeline-1440-geometry",
+      "status": "PASS"
+    },
+    {
+      "id": "explorer-320-trace",
+      "status": "PASS"
+    },
+    {
+      "id": "timeline-320-trace",
+      "status": "PASS"
+    },
+    {
+      "id": "step-story-320-steps",
+      "status": "PASS"
+    },
+    {
+      "id": "explorer-768-trace",
+      "status": "PASS"
+    },
+    {
+      "id": "timeline-768-trace",
+      "status": "PASS"
+    },
+    {
+      "id": "step-story-768-steps",
+      "status": "PASS"
+    },
+    {
+      "id": "explorer-1440-trace",
+      "status": "PASS"
+    },
+    {
+      "id": "timeline-1440-trace",
+      "status": "PASS"
+    },
+    {
+      "id": "step-story-1440-steps",
+      "status": "PASS"
+    }
+  ],
+  "controls": [
+    {
+      "id": "overflow",
+      "cleanAccepted": true,
+      "negativeRejected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "wrong-arithmetic",
+      "cleanAccepted": true,
+      "negativeRejected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "wrong-geometry",
+      "cleanAccepted": true,
+      "negativeRejected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "pause-drift",
+      "cleanAccepted": true,
+      "negativeRejected": true,
+      "status": "PASS"
+    },
+    {
+      "id": "step-stuck",
+      "cleanAccepted": true,
+      "negativeRejected": true,
+      "status": "PASS"
+    }
+  ]
+}

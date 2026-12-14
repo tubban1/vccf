@@ -1,0 +1,8 @@
+# Development-only execution and deferred human review
+Status: AI-assisted engineering track authorized on 2026-12-14. This does not amend the scientific validity gates in M0 or constitute prospective external registration.
+
+Public synthetic development tasks may be executed before independent human review. Keep all fixture, model smoke, expert-proxy and formal observations separate. No hidden holdout, human-subject data, certification, generalizable capability estimate or claim of superior aesthetics is authorized by this mode.
+
+The six P-0 probe families and 72 planned end-to-end cells are unchanged. Run a small public feasibility slice before spending resources on the full matrix. Missing model access, budget accounting, unimplemented pipelines or unavailable evidence are BLOCKED, not PASS. Development runs must record exact software/model versions where observable, inputs, settings, raw outputs, errors, observed wall time and hashes; unavailable measurements remain null. Model aliases are not pinned versions. AI reviews are engineering/methodology reviews with disclosed conflicts, not substitutes for independent human design ratings.
+
+M1: independently replay deterministic observations, validate positive/negative/clean controls, then execute item banks and repeatability studies. M2: run comparable native, generic render/repair and external-system arms; add prompt-transplant, matched-budget, cross-model and verified ablation controls before attribution. Do not treat a fixed fixture as a generated work or an oracle test as a complete capability measurement. Product improvements may follow actual defects, but must be compared against the frozen baseline and regression-tested. Formal claims remain blocked until scientific gates are met.
