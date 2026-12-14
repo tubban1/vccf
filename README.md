@@ -1,15 +1,24 @@
 # VCCF — Visual Creative Capability Framework
 
-Independent, research-driven, technology-neutral capability framework for AI visual creation. Status: v0.1 working draft, pending independent review. No conformance or certification claims.
+Independent, research-driven, technology-neutral capability framework for explanatory visual artifacts (EVA). **Status: v0.2 proposal; MAJOR REVISION of v0.1 after AI-assisted methodological review.** Not adopted, peer-reviewed, or validated; no system holds VCCF certification or a validated capability level.
 
-## Review inputs
+## Current proposal and evidence
 
-- [Working draft](VCCF-v0.1-working-draft.md)
-- [Independent review protocol](VCCF-Claude-independent-review.md)
+- [VCCF v0.2 proposed specification](VCCF-v0.2-proposed.md) — canonical English, Chinese section summaries
+- [Independent methodological review of v0.1](VCCF-v0.1-independent-review.md) — six P0, thirteen P1 and seven P2 findings
+- [Machine-readable capability mapping](vccf-capability-mapping.yaml) — all 48 original IDs accounted for
+- [Original v0.1 working draft](VCCF-v0.1-working-draft.md)
+- [Original independent review protocol](VCCF-Claude-independent-review.md)
 - [Repository separation and migration gates](VCCF-SEPARATION.md)
 
-The original 48 candidate capability IDs are preserved for independent review. Future revisions must document their mapping. English is the intended canonical language for the reviewed specification.
+The v0.2 proposal distinguishes mechanisms, system capabilities, artifact attributes, outcomes, non-functional requirements and generalization axes. It proposes 38 capabilities in six domains, five integrative capabilities, and six falsifiable research hypotheses. These are candidate constructs and hypotheses, not empirical findings.
 
-Help Me Understand is the first reference implementation candidate. Its product code, deployment and operational evidence belong in its separate repository, not in the VCCF research tree. The previous product history remains in Git; migration to the new repository and production cutover are not yet complete. The current main branch and installed MCP service must remain operational until cutover gates pass.
+## Next research gates
 
-Research outputs: specification, assessment, benchmark, evidence schemas, reproducible experiments, and engineering guidance. All thresholds are research hypotheses until validated. License selection remains pending.
+1. Independent human methods and information-design review of P0 findings and the proposed capability taxonomy.
+2. Pilot item banks and measurement protocol, with separated review roles and sealed holdout custody.
+3. Estimate reliability, variance and minimum meaningful effects before selecting sample sizes; test cross-model attribution, mechanism ablation and predictive validity.
+
+## Reference implementation
+
+[Help Me Understand](https://github.com/tubban1/help-me-understand) is the first reference implementation candidate. Its code and deployed product are separate from VCCF. The existing MCP endpoint remains a product endpoint, not a research endpoint. VCCF must not be optimized to pass the product's own tests. All thresholds and tiers remain research hypotheses until validated. License selection remains pending.
