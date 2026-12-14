@@ -1,0 +1,24 @@
+name: Clean model orchestration
+on:
+  push:
+    paths:
+      - 'p0/tools/clean_arm*'
+      - 'p0/tools/run_clean_slice.mjs'
+      - 'p0/tools/provider_channel*'
+      - '.github/workflows/clean-orchestration.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.3'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test p0/tools/provider_channel.test.mjs p0/tools/clean_arm.test.mjs
+      - run: python3 p0/tools/check_independence.py
