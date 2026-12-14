@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "VCCF model run evidence envelope (proposed 0.2)",
+  "title": "VCCF portable run evidence envelope 0.2 (engineering validation)",
   "type": "object",
   "required": [
     "schema",
@@ -245,6 +245,187 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "fixture"
+          },
+          "status": {
+            "const": "RECORDED"
+          }
+        },
+        "required": [
+          "source",
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "requestedModel": {
+                "type": "null"
+              },
+              "actualModel": {
+                "type": "null"
+              },
+              "systemSha256": {
+                "type": "null"
+              },
+              "promptSha256": {
+                "type": "null"
+              }
+            }
+          },
+          "budget": {
+            "properties": {
+              "usage": {
+                "type": "null"
+              },
+              "estimatedCostUsd": {
+                "type": "null"
+              },
+              "actualBilledCostUsd": {
+                "type": "null"
+              },
+              "toolCalls": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "localRenderCalls": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "wallMs": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "localRenderCalls"
+            ]
+          },
+          "observations": {
+            "type": "object",
+            "required": [
+              "samples",
+              "errors"
+            ],
+            "properties": {
+              "errors": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "samples": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "status",
+                    "requestedState",
+                    "observedState",
+                    "elapsedMs"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+                    },
+                    "status": {
+                      "const": "RECORDED"
+                    },
+                    "requestedState": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "step": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "time": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "values": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "observedState": {
+                      "type": "object",
+                      "required": [
+                        "step",
+                        "time",
+                        "values",
+                        "visibleElementIds",
+                        "labels",
+                        "narration"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "step": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "minimum": 0
+                        },
+                        "time": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0
+                        },
+                        "values": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "visibleElementIds": {
+                          "type": "array",
+                          "minItems": 1,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "labels": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "narration": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    },
+                    "elapsedMs": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
-  ]
+  ],
+  "description": "Recorded means evidence was captured, not visual quality or formal experimental validity. Historical 0.1 records remain historical."
 }
